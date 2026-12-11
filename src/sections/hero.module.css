@@ -136,3 +136,8 @@
     min-height: 300px;
   }
 }
+
+@media print {
+  .controls { display: none; }
+  .frame { height: 360px; }
+}

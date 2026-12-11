@@ -1,0 +1,71 @@
+/*
+ * print.css: the Learn chapters on A4 paper.
+ * Paper is always light, controls are left out (they do nothing on paper),
+ * figures show their final state (see usePrinting in src/figure/useClock.ts),
+ * and the address of every link is printed after it.
+ */
+@media print {
+  @page {
+    size: A4;
+    margin: 15mm 14mm;
+  }
+
+  /* always the light palette on paper, whatever the screen theme */
+  :root,
+  :root[data-theme='dark'],
+  :root:not([data-theme='light']) {
+    color-scheme: light;
+    --paper: #ffffff;
+    --paper-2: #f3f1ec;
+    --ink: #16181d;
+    --ink-2: #4a4f57;
+    --grid-minor: #e2ded5;
+    --grid-major: #cbc6bb;
+    --pre: #1f4fb4;
+    --pre-fill: rgba(31, 79, 180, 0.12);
+    --img: #c8321e;
+    --img-fill: rgba(200, 50, 30, 0.12);
+    --img-back: rgba(200, 50, 30, 0.3);
+    --mid: #6b3fa0;
+    --mid-fill: rgba(107, 63, 160, 0.1);
+    --pencil: #6f6a60;
+    --highlight: rgba(245, 217, 10, 0.38);
+  }
+
+  body {
+    font-size: 11pt;
+    line-height: 1.45;
+    background: #ffffff;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* interface parts that do nothing on paper */
+  [data-noprint],
+  .skip-link,
+  [role='radiogroup'],
+  [role='group'][aria-label^='Animation controls'] {
+    display: none !important;
+  }
+
+  h1,
+  h2,
+  h3 {
+    break-after: avoid;
+  }
+
+  figure,
+  table,
+  pre {
+    break-inside: avoid;
+  }
+
+  /* the address after every link */
+  a[data-print-href]::after {
+    content: ' (' attr(data-print-href) ')';
+    font-family: var(--font-mono);
+    font-size: 8pt;
+    color: #4a4f57;
+    word-break: break-all;
+  }
+}

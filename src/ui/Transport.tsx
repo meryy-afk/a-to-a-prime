@@ -17,7 +17,7 @@ interface Props {
 
 export function Transport({ clock, name, stepWord = 'a quarter', ticks = [0, 0.25, 0.5, 0.75, 1], format }: Props) {
   return (
-    <div className={s.transport} role="group" aria-label={`Animation controls for ${name}`}>
+    <div className={s.transport} role="group" aria-label={`Animation controls for ${name}`} data-noprint="">
       <Button icon={clock.playing ? 'pause' : 'play'} label={clock.playing ? 'Pause' : 'Play'} iconOnly onClick={clock.toggle} />
       <Button icon="stepBack" label={`Step back ${stepWord}`} iconOnly onClick={() => clock.step(-1)} />
       <Button icon="stepForward" label={`Step forward ${stepWord}`} iconOnly onClick={() => clock.step(1)} />

@@ -2,9 +2,9 @@
  * Learn: one long explorable article in chapters, starting with the hero.
  * A thin rail at the left edge shows how far the reader is, with ticks at
  * the start of 2.1 and 2.2.
- * Links such as #/?to=rotation scroll to a chapter (hash routing cannot use #rotation).
+ * Links such as #/?to=rotation scroll to a chapter (see App.tsx).
  */
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 import { Hero } from '../sections/Hero';
 import { WhatIs } from '../sections/WhatIs';
 import { Translation } from '../sections/Translation';
@@ -20,24 +20,7 @@ const TICKS = [
   { id: 'dilation', label: '2.2' },
 ];
 
-export default function Learn({ to, navId }: { to: string | null; navId: number }) {
-  // Scroll to the chapter named in the link (after the page has rendered).
-  useEffect(() => {
-    if (!to) {
-      window.scrollTo(0, 0);
-      return;
-    }
-    let tries = 0;
-    let id = 0;
-    const go = () => {
-      const el = document.getElementById(to);
-      if (el) el.scrollIntoView({ block: 'start' });
-      else if (tries++ < 60) id = requestAnimationFrame(go);
-    };
-    id = requestAnimationFrame(go);
-    return () => cancelAnimationFrame(id);
-  }, [to, navId]);
-
+export default function Learn() {
   return (
     <div className={s.learn}>
       <ProgressRail />
@@ -90,7 +73,7 @@ function ProgressRail() {
   }, []);
 
   return (
-    <div className={s.rail} aria-hidden="true">
+    <div className={s.rail} aria-hidden="true" data-noprint="">
       <div className={s.fill} style={{ transform: `scaleY(${progress})` }} />
       {ticks.map((t) => (
         <div key={t.label} className={s.tick} style={{ top: `${t.at * 100}%` }} data-passed={progress >= t.at}>

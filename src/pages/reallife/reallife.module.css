@@ -1,0 +1,315 @@
+/* Real life: every situation has its own layout. */
+.page {
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding: var(--s-8) var(--s-5) var(--s-10);
+}
+
+.intro {
+  max-width: 760px;
+}
+
+.intro h1 {
+  margin: 0;
+}
+
+.lede {
+  margin: var(--s-5) 0 var(--s-5);
+  font-size: 1.15em;
+  color: var(--ink-2);
+}
+
+.toc {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2) var(--s-5);
+  font-family: var(--font-sans);
+  font-size: 15px;
+}
+
+.demo {
+  margin-top: var(--s-10);
+  scroll-margin-top: calc(var(--topbar-h) + var(--s-5));
+}
+
+.demo h2 {
+  margin: 0 0 var(--s-4);
+}
+
+.demo h3 {
+  margin: var(--s-6) 0 var(--s-2);
+}
+
+.kicker {
+  margin: 0 0 var(--s-2);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  color: var(--ink-2);
+}
+
+.svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.caption {
+  margin: var(--s-2) 0 0;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  color: var(--ink-2);
+}
+
+.slider {
+  margin: var(--s-5) 0;
+  font-family: var(--font-sans);
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-3) var(--s-5);
+  margin-top: var(--s-4);
+  font-family: var(--font-sans);
+}
+
+.grow {
+  flex: 1;
+  min-width: 200px;
+}
+
+.note {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  color: var(--ink-2);
+}
+
+/* 1. Ferris wheel: figure left, worked solution right */
+.ferris {
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+  gap: var(--s-7);
+  align-items: start;
+}
+
+.ferrisFigure {
+  margin: 0;
+  position: sticky;
+  top: calc(var(--topbar-h) + var(--s-5));
+}
+
+.frameSquare {
+  aspect-ratio: 1 / 1;
+  max-height: 70vh;
+  border: var(--hairline);
+  border-radius: var(--r-panel);
+  overflow: hidden;
+}
+
+.steps {
+  margin: var(--s-4) 0;
+  padding-left: 1.4em;
+}
+
+.steps li + li {
+  margin-top: var(--s-3);
+}
+
+/* 2. Pinhole camera: a wide diagram, then the text in columns */
+.pinholeFigure {
+  margin: var(--s-5) 0;
+  padding: var(--s-4);
+  border-radius: var(--r-panel);
+  background: var(--paper-2);
+}
+
+.pinholeText {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 var(--s-7);
+  align-items: start;
+}
+
+.pinholeText > div:last-child {
+  grid-column: 1 / -1;
+  margin-top: var(--s-2);
+}
+
+.formula {
+  overflow-x: auto;
+}
+
+/* 3. Photocopier: text left, the two sheets right */
+.copier {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+  gap: var(--s-7);
+  align-items: start;
+}
+
+.copierFigure {
+  margin: 0;
+  max-width: 260px;
+  justify-self: center;
+}
+
+.sentence {
+  font-size: 1.2em;
+  line-height: 1.7;
+}
+
+/* 4. Pupil: centered */
+.pupil {
+  max-width: 720px;
+  margin: 0 auto;
+  text-align: left;
+}
+
+.eyes {
+  margin: var(--s-5) 0 0;
+}
+
+.centerText {
+  max-width: 62ch;
+}
+
+/* 5. Frieze patterns: a list of strips */
+.friezeHead {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: var(--s-7);
+  align-items: end;
+}
+
+.friezes {
+  margin: var(--s-6) 0 var(--s-3);
+  padding: 0;
+  list-style: none;
+}
+
+.friezeRow {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: var(--s-5);
+  align-items: center;
+  padding: var(--s-2) 0;
+  border-top: var(--hairline);
+}
+
+.friezeName {
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  gap: 0 var(--s-2);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  color: var(--ink-2);
+}
+
+.friezeName strong {
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.friezeName span:last-child {
+  grid-column: 2;
+}
+
+.friezeNo {
+  grid-row: span 2;
+  font-family: var(--font-mono);
+  color: var(--ink-2);
+}
+
+.friezeSvg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 120px;
+}
+
+/* 6. CSS: controls, stage and code in three columns */
+.css {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 3fr) minmax(0, 4fr);
+  gap: var(--s-6);
+  align-items: start;
+}
+
+.stage {
+  aspect-ratio: 1 / 1;
+  border: var(--hairline);
+  border-radius: var(--r-panel);
+  background: var(--paper);
+  overflow: hidden;
+}
+
+.stageSvg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.code pre {
+  margin: 0 0 var(--s-3);
+  padding: var(--s-3);
+  border-radius: var(--r-control);
+  background: var(--paper-2);
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 14px;
+}
+
+.codeLabel {
+  margin: 0 0 var(--s-1);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  color: var(--ink-2);
+}
+
+.demo code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+}
+
+@media (max-width: 899px) {
+  .page {
+    padding: var(--s-6) var(--s-4) var(--s-8);
+  }
+
+  .demo {
+    margin-top: var(--s-9);
+  }
+
+  .ferris,
+  .pinholeText,
+  .copier,
+  .friezeHead,
+  .css {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s-5);
+  }
+
+  .ferrisFigure {
+    position: static;
+  }
+
+  /* the pinhole diagram keeps a readable size and scrolls sideways on a phone */
+  .pinholeFigure {
+    overflow-x: auto;
+  }
+
+  .pinholeFigure svg {
+    min-width: 640px;
+  }
+
+  .friezeRow {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s-2);
+  }
+}
+
+@media print {
+  .ferrisFigure { position: static; }
+}

@@ -9,6 +9,9 @@ const Learn = lazy(() => import('./pages/Learn'));
 const Placeholder = lazy(() => import('./pages/Placeholder'));
 const About = lazy(() => import('./pages/About'));
 const Compose = lazy(() => import('./pages/Compose'));
+const RealLife = lazy(() => import('./pages/RealLife'));
+const Challenge = lazy(() => import('./pages/Challenge'));
+const Glossary = lazy(() => import('./pages/Glossary'));
 
 const NAV = [
   { path: '/', label: 'Learn' },
@@ -39,10 +42,31 @@ export default function App() {
   const [menu, setMenu] = useState(false);
 
   useEffect(() => setMenu(false), [route.path]);
-  // A new page starts at the top (Learn scrolls to its own chapters).
+  // On paper, print the full address after each link (see styles/print.css).
   useEffect(() => {
-    if (route.path !== '/') window.scrollTo(0, 0);
-  }, [route.path]);
+    const mark = () => document.querySelectorAll<HTMLAnchorElement>('main a[href]').forEach((a) => (a.dataset.printHref = a.href));
+    window.addEventListener('beforeprint', mark);
+    return () => window.removeEventListener('beforeprint', mark);
+  }, []);
+  // A link such as #/?to=rotation scrolls to that part of the page (hash routing cannot use #rotation);
+  // any other new page starts at the top. Pages load lazily, so we wait for the element to appear.
+  useEffect(() => {
+    const to = route.query.get('to');
+    if (!to) {
+      window.scrollTo(0, 0);
+      return;
+    }
+    let tries = 0;
+    let id = 0;
+    const go = () => {
+      const el = document.getElementById(to);
+      if (el) el.scrollIntoView({ block: 'start' });
+      else if (tries++ < 90) id = requestAnimationFrame(go);
+    };
+    id = requestAnimationFrame(go);
+    return () => cancelAnimationFrame(id);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [route.id]);
   useEffect(() => {
     const title = NAV.find((n) => n.path === route.path)?.label;
     document.title = route.path === '/' || !title ? 'A → A′ · Transformations on the coordinate plane' : `${title} · A → A′`;
@@ -62,10 +86,19 @@ export default function App() {
       page = <Lab key={route.id} query={route.query} />;
       break;
     case '/':
-      page = <Learn to={route.query.get('to')} navId={route.id} />;
+      page = <Learn />;
       break;
     case '/about':
       page = <About />;
+      break;
+    case '/real-life':
+      page = <RealLife />;
+      break;
+    case '/challenge':
+      page = <Challenge />;
+      break;
+    case '/glossary':
+      page = <Glossary />;
       break;
     case '/compose':
       page = <Compose key={route.id} query={route.query} />;
@@ -81,7 +114,7 @@ export default function App() {
       <a className="skip-link" href="#main" onClick={(e) => { e.preventDefault(); document.getElementById('main')?.focus(); }}>
         Skip to content
       </a>
-      <header className={s.topbar}>
+      <header className={s.topbar} data-noprint="">
         <Wordmark />
         <nav className={s.nav} aria-label="Main">
           <ul className={s.links}>{links}</ul>

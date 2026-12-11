@@ -94,3 +94,7 @@
     height: 340px;
   }
 }
+
+@media print {
+  .graphFigure { position: static; }
+}

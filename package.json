@@ -11,7 +11,8 @@
     "test:watch": "vitest",
     "audit": "tsx scripts/slop-check.ts && tsx scripts/contrast-check.ts",
     "shots": "tsx scripts/screenshots.ts",
-    "typecheck": "tsc -b"
+    "typecheck": "tsc -b",
+    "og": "tsx scripts/og-image.ts"
   },
   "dependencies": {
     "@fontsource-variable/source-serif-4": "^5.3.2",

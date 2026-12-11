@@ -11,14 +11,22 @@ import { mkdirSync } from 'node:fs';
 import { chromium, type Browser } from 'playwright';
 import { preview } from 'vite';
 
-const ROUTES: [string, string][] = [
-  ['learn', '#/'],
-  ['lab-rotate', '#/lab'],
-  ['lab-translate', '#/lab?shape=triangle&op=translate&a=-5&b=-3'],
-  ['lab-reflect', '#/lab?shape=F&op=reflect&line=y%3Dx'],
-  ['lab-dilate', '#/lab?shape=flag&op=dilate&k=-1%2F2&cx=1&cy=1&show=grid.labels.construction.trail'],
-  ['about', '#/about'],
-  ['glossary', '#/glossary'],
+/** [name, address, whole page?] */
+const ROUTES: [string, string, boolean][] = [
+  ['learn', '#/', true],
+  ['learn-rotation', '#/?to=rotation', false],
+  ['learn-reflection', '#/?to=reflection', false],
+  ['learn-dilation', '#/?to=dilation', false],
+  ['learn-invariants', '#/?to=invariants', false],
+  ['lab-rotate', '#/lab', false],
+  ['lab-translate', '#/lab?shape=triangle&op=translate&a=-5&b=-3', false],
+  ['lab-reflect', '#/lab?shape=F&op=reflect&line=y%3Dx', false],
+  ['lab-dilate', '#/lab?shape=flag&op=dilate&k=-1%2F2&cx=1&cy=1&show=grid.labels.construction.trail', false],
+  ['compose', '#/compose', true],
+  ['real-life', '#/real-life', true],
+  ['challenge', '#/challenge', false],
+  ['glossary', '#/glossary', true],
+  ['about', '#/about', true],
 ];
 const VIEWPORTS: [string, number, number][] = [
   ['phone', 375, 812],
@@ -55,14 +63,14 @@ async function main() {
         if (m.type() === 'error' && (m.location().url ?? '').startsWith(base)) errors.push(`${vpName}/${theme}: ${m.text()}`);
       });
       page.on('pageerror', (e) => errors.push(`${vpName}/${theme}: ${e.message}`));
-      for (const [name, hash] of ROUTES) {
+      for (const [name, hash, whole] of ROUTES) {
         if (filter && !name.includes(filter)) continue;
         await page.goto('about:blank');
         await page.goto(base + hash);
         await page.waitForLoadState('networkidle');
         await page.evaluate(() => document.fonts.ready);
         await page.waitForTimeout(400);
-        await page.screenshot({ path: `qa/${name}_${vpName}_${theme}.png`, fullPage: !name.startsWith('lab') });
+        await page.screenshot({ path: `qa/${name}_${vpName}_${theme}.png`, fullPage: whole });
         count++;
       }
       await ctx.close();

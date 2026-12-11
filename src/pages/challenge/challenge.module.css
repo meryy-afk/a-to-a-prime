@@ -1,0 +1,189 @@
+/* Challenge: the plane on the left, the question and the answer form on the right. */
+.page {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(320px, 4fr);
+  gap: var(--s-6);
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: var(--s-6) var(--s-5) var(--s-8);
+  font-family: var(--font-sans);
+  align-items: start;
+}
+
+.figureCol {
+  position: sticky;
+  top: calc(var(--topbar-h) + var(--s-5));
+}
+
+.frame {
+  height: min(680px, calc(100vh - var(--topbar-h) - 120px));
+  min-height: 360px;
+  border: var(--hairline);
+  border-radius: var(--r-panel);
+  overflow: hidden;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-1) var(--s-4);
+  margin: var(--s-2) 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 13px;
+  color: var(--ink-2);
+}
+
+.swPre,
+.swImg,
+.swTried {
+  display: inline-block;
+  width: 18px;
+  margin-right: var(--s-1);
+  vertical-align: middle;
+  border-top: 2.5px solid var(--pre);
+}
+
+.swImg {
+  border-top-color: var(--img);
+}
+
+.swTried {
+  border-top: 1.5px dashed var(--pre);
+}
+
+.side {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+}
+
+.title {
+  margin: 0 0 var(--s-2);
+  font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+}
+
+.levelHint {
+  margin: 0;
+  font-size: 14px;
+  color: var(--ink-2);
+}
+
+.score {
+  display: flex;
+  gap: var(--s-4);
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.prompt {
+  margin: var(--s-2) 0 0;
+  font-family: var(--font-serif);
+  font-size: 1.1em;
+}
+
+.points {
+  border-collapse: collapse;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.points td {
+  padding: 2px var(--s-2) 2px 0;
+  white-space: nowrap;
+}
+
+.pre {
+  color: var(--pre);
+}
+
+.img {
+  color: var(--img);
+}
+
+.form {
+  padding: var(--s-3);
+  border-radius: var(--r-panel);
+  background: var(--paper-2);
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+  margin-top: var(--s-3);
+}
+
+.check {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  min-height: 40px;
+  padding: 0 var(--s-4);
+  border: 1px solid var(--ink);
+  border-radius: var(--r-control);
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 15px;
+  font-weight: 500;
+  transition: background-color var(--dur-ui) var(--ease-ui);
+}
+
+.check:hover {
+  background: var(--ink-2);
+}
+
+.check:active {
+  transform: translateY(1px);
+}
+
+.feedback {
+  min-height: 120px;
+  padding: var(--s-3) 0;
+  border-top: var(--hairline);
+}
+
+.feedback p {
+  margin: 0 0 var(--s-2);
+}
+
+.result {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  font-weight: 600;
+}
+
+.feedback[data-status='right'] .result {
+  padding: var(--s-1) var(--s-2);
+  border-radius: 4px;
+  background: var(--highlight);
+}
+
+.rule {
+  overflow-x: auto;
+  font-size: 1.05em;
+}
+
+.wait {
+  font-size: 14px;
+  color: var(--ink-2);
+}
+
+@media (max-width: 899px) {
+  .page {
+    grid-template-columns: minmax(0, 1fr);
+    padding: var(--s-5) var(--s-4) var(--s-8);
+  }
+
+  .figureCol {
+    position: static;
+  }
+
+  .frame {
+    height: 340px;
+  }
+}

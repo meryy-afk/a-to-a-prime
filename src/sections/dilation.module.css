@@ -202,3 +202,8 @@
     height: 320px;
   }
 }
+
+@media print {
+  .figureCol { position: static; }
+  .kControl { display: none; }
+}
