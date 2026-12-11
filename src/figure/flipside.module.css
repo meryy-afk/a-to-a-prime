@@ -1,0 +1,96 @@
+/* The side view of a "Flip 3D" reflection. Same pens as the plane: blue start, red card, pencil construction. */
+.side {
+  margin: 0;
+  display: inline-grid;
+  gap: var(--s-1);
+  max-width: 236px;
+}
+
+.side svg {
+  display: block;
+  overflow: visible;
+}
+
+.table {
+  stroke: var(--pencil);
+  stroke-width: 1.25;
+  fill: none;
+}
+
+.start {
+  stroke: var(--pre);
+  stroke-width: 3;
+  stroke-linecap: round;
+  fill: none;
+}
+
+.end {
+  stroke: var(--img);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 3;
+  fill: none;
+}
+
+.card,
+.cardBack {
+  stroke: var(--img);
+  stroke-width: 4;
+  stroke-linecap: round;
+  fill: none;
+}
+
+/* the back of the card: lighter and broken, like the hatched back face in the plane */
+.cardBack {
+  stroke-dasharray: 3 3;
+  stroke-linecap: butt;
+}
+
+.arc {
+  stroke: var(--pencil);
+  stroke-width: 1.25;
+  fill: none;
+}
+
+.drop {
+  stroke: var(--pencil);
+  stroke-width: 1.25;
+  stroke-dasharray: 4 3;
+  fill: none;
+}
+
+.foot {
+  fill: var(--pencil);
+}
+
+.hinge {
+  fill: var(--ink);
+}
+
+.text,
+.angle {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  fill: var(--ink-2);
+}
+
+.angle {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.caption {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--ink-2);
+}
+
+.formula {
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.formula i {
+  font-family: var(--font-math);
+}

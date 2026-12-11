@@ -4,7 +4,8 @@
  */
 import { ruleFor } from '../../content/rules';
 import { APPROX, fmt, fmtPoint, isExact, num, primeLabel, vertexName } from '../../math/format';
-import type { TransformSpec } from '../../math/transforms';
+import { specToAffine, type TransformSpec } from '../../math/transforms';
+import { readDet, texAffineRule } from '../../content/matrices';
 import { angleAt, dist, near, signedArea, type Vec } from '../../math/vec';
 import { Tex } from '../../ui/Tex';
 import { Icon } from '../../ui/icons';
@@ -143,5 +144,28 @@ export function InvariantsPanel({ pts, now, gen }: { pts: Vec[]; now: Vec[]; gen
         {o0 === o1 ? `kept (${orient(o1)})` : `${orient(o0)} → ${orient(o1)}`}
       </dd>
     </dl>
+  );
+}
+
+/**
+ * For the curious: the same transformation as P′ = M · P + v, with numbers.
+ * The columns of M are the images of (1, 0) and (0, 1); det M tells what
+ * happens to areas and to orientation.
+ */
+export function MatrixPanel({ spec }: { spec: TransformSpec }) {
+  const T = specToAffine(spec);
+  const d = readDet(T);
+  const slides = !(Math.abs(T.e) < 1e-9 && Math.abs(T.f) < 1e-9);
+  return (
+    <div>
+      <div className={s.ruleGeneral} style={{ overflowX: 'auto' }}>
+        <Tex tex={texAffineRule(T)} />
+      </div>
+      <p className={s.hint}>
+        The first column of M is where (1, 0) goes and the second is where (0, 1) goes
+        {slides ? '; the last vector is the slide v' : ''}. det M = {d.value}: {d.area}, and {d.orientation}.{' '}
+        <a href="#/?to=matrices">How to read a matrix</a>
+      </p>
+    </div>
   );
 }

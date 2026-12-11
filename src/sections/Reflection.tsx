@@ -27,6 +27,7 @@ import { OrientationArrow } from '../figure/OrientationArrow';
 import { HighlightSegments } from '../figure/Highlight';
 import { HitSegments, Hot } from '../figure/Hot';
 import { useTimeline } from '../figure/useTimeline';
+import { FlipSideView } from '../figure/FlipSideView';
 import { useReducedMotion } from '../theme';
 import { Segmented } from '../ui/Segmented';
 import { Term } from '../ui/Inline';
@@ -194,6 +195,7 @@ export function Reflection() {
               ]}
               onChange={setMode}
             />
+            {mode === 'flip' && tl.readout.op === 'reflect' && <FlipSideView e={tl.readout.progress} />}
           </div>
           <Transport clock={tl} name="the reflection" />
           <figcaption className={c.caption}>

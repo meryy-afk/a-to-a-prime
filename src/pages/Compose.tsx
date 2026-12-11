@@ -13,7 +13,8 @@ import { applyAll, compose, type Affine } from '../math/affine';
 import { classify, type Classification } from '../math/classify';
 import { durationFor, easeInOutCubic, frameAt } from '../math/interpolate';
 import { fmtPoint, fmtScale, lineName, num, primeLabel, vertexName } from '../math/format';
-import { lineFromSpec, type TransformSpec } from '../math/transforms';
+import { lineFromSpec, specToAffine, type TransformSpec } from '../math/transforms';
+import { readDet, texAffineRule, texProduct } from '../content/matrices';
 import type { Vec } from '../math/vec';
 import { Plane } from '../figure/Plane';
 import { Grid } from '../figure/Grid';
@@ -31,6 +32,8 @@ import { replaceQuery } from '../router';
 import { useReducedMotion } from '../theme';
 import { Button } from '../ui/Button';
 import { Icon } from '../ui/icons';
+import { Panel } from '../ui/Panel';
+import { Tex } from '../ui/Tex';
 import { Transport } from '../ui/Transport';
 import {
   MAX_STEPS,
@@ -219,6 +222,25 @@ export default function Compose({ query }: { query: URLSearchParams }) {
               ))}
             </tbody>
           </table>
+          {steps.length > 0 && (
+            <Panel title="Matrices, for the curious" defaultOpen={false}>
+              <p className={s.note}>
+                Each step has a 2 × 2 matrix. Doing the steps one after another multiplies the matrices, the last step
+                written first:
+              </p>
+              <div className={s.matrices}>
+                <Tex tex={`M = ${texProduct(steps.map(specToAffine), whole)}`} />
+              </div>
+              <p className={s.note}>The whole composition as one rule:</p>
+              <div className={s.matrices}>
+                <Tex tex={texAffineRule(whole)} />
+              </div>
+              <p className={s.note}>
+                det M = {readDet(whole).value}: {readDet(whole).area}, and {readDet(whole).orientation}.{' '}
+                <a href="#/?to=matrices">How to read a matrix</a>
+              </p>
+            </Panel>
+          )}
         </aside>
       </div>
     </div>

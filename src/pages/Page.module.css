@@ -55,6 +55,49 @@
   font-size: 13px;
 }
 
+/* On a phone the four columns are too narrow: each requirement becomes a small card. */
+@media (max-width: 599px) {
+  .table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .table tr {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: var(--s-3);
+    padding: var(--s-3) 0;
+    border-bottom: var(--hairline);
+  }
+
+  .table td {
+    display: block;
+    padding: 0;
+    border: 0;
+  }
+
+  .table td:nth-child(1) {
+    font-weight: 600;
+  }
+
+  .table td:nth-child(2) {
+    color: var(--ink-2);
+  }
+
+  .table td:nth-child(2)::before {
+    content: 'Criterion ';
+  }
+
+  .table td:nth-child(3),
+  .table td:nth-child(4) {
+    grid-column: 1 / -1;
+    margin-top: var(--s-1);
+  }
+}
+
 .template {
   padding: var(--s-4) 0;
   border-top: var(--hairline);
@@ -78,4 +121,22 @@
   .section {
     margin-top: var(--s-8);
   }
+}
+
+/* the list of exact demos on the About page: one link per line, hairlines between */
+.demos {
+  list-style: none;
+  margin: var(--s-4) 0 0;
+  padding: 0;
+  font-family: var(--font-sans);
+  font-size: 16px;
+}
+
+.demos li {
+  padding: var(--s-3) 0;
+  border-bottom: var(--hairline);
+}
+
+.demos li:first-child {
+  border-top: var(--hairline);
 }

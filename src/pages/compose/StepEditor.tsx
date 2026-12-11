@@ -40,7 +40,18 @@ export const fresh = (op: Op): TransformSpec => {
 };
 
 /** The controls of one step: which transformation, and its numbers. */
-export function StepEditor({ index, spec, onChange }: { index: number; spec: TransformSpec; onChange: (s: TransformSpec) => void }) {
+export function StepEditor({
+  index,
+  spec,
+  onChange,
+  labelled,
+}: {
+  index: number;
+  spec: TransformSpec;
+  onChange: (s: TransformSpec) => void;
+  /** Show the name under each icon (where there is room, as in the Challenge). */
+  labelled?: boolean;
+}) {
   const fmt = (v: number) => num(v);
   return (
     <div className={s.editor}>
@@ -51,12 +62,14 @@ export function StepEditor({ index, spec, onChange }: { index: number; spec: Tra
             type="button"
             role="radio"
             aria-checked={spec.op === o.op}
-            aria-label={o.label}
-            title={o.label}
+            aria-label={labelled ? undefined : o.label}
+            title={labelled ? undefined : o.label}
             className={s.op}
+            data-labelled={labelled ? '' : undefined}
             onClick={() => spec.op !== o.op && onChange(fresh(o.op))}
           >
             <Icon name={o.icon} size={20} />
+            {labelled && <span className={s.opName}>{o.label}</span>}
           </button>
         ))}
       </div>

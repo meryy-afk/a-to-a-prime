@@ -160,6 +160,20 @@
   background: var(--tint);
 }
 
+/* with names under the icons (Challenge) */
+.op[data-labelled] {
+  height: auto;
+  min-height: 52px;
+  gap: 2px;
+  padding: var(--s-1) 0;
+}
+
+.opName {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 1.2;
+}
+
 .op[aria-checked='true'] {
   background: var(--paper-2);
   color: var(--ink);
@@ -284,4 +298,12 @@
   .frame {
     height: 360px;
   }
+}
+
+/* the product of the step matrices: may be wider than the column, so it scrolls sideways */
+.matrices {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: var(--s-1) 0 var(--s-2);
+  font-size: 15px;
 }

@@ -156,6 +156,24 @@ export default function App() {
       <main id="main" tabIndex={-1} className={s.main}>
         <Suspense fallback={null}>{page}</Suspense>
       </main>
+      {route.path !== '/lab' && (
+        <footer className={s.footer} data-noprint="">
+          <p>
+            <span className={s.footMark} aria-hidden="true">
+              <span className={s.preLetter}>A</span>
+              <span className={s.arrow}>→</span>
+              <span className={s.imgLetter}>
+                A<span className={s.prime}>′</span>
+              </span>
+            </span>
+            A school project for Mathematics, Term 2, on textbook chapter 2: sections 2.1 and 2.2.
+          </p>
+          <p>
+            <a href="#/about">About this project</a>
+            <a href="#/glossary">Glossary</a>
+          </p>
+        </footer>
+      )}
     </>
   );
 }

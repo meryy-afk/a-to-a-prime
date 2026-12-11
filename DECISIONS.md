@@ -46,7 +46,7 @@ Choices made where the brief was open or ambiguous, with the reason.
 25. **The chapters use the textbook's own figures:** DEFG from Example 2 (with E(3, 1)) for translation, ABCD from Example 4 for rotation, MNP from Example 6a for reflection.
 26. **Russian and Kazakh words in margin notes come only from the textbook lists in the brief.** A Kazakh word marked (?) there is not shown; the note says "Kazakh: check in the textbook" instead.
 27. **Chirality is shown with hands only**, not with limonene: the brief allows the molecule only if it is drawn exactly right, and a hand outline teaches the same idea without that risk. The hands are drawn from the back, so the left hand (thumb on the right) is on the left.
-28. **The 90° proof uses a scrubber and Play, not scrolling.** Scroll-linked animation is optional in the brief; a scrubber is always usable and also works with reduced motion.
+28. **The 90° proof uses a scrubber and Play.** (Changed by decision 51: on wide screens it is now also scroll-linked; the scrubber stays.)
 29. **Linked words are marked with a highlighter stroke** under the lower part of the word; hovering or focusing the word highlights its object in the figure.
 
 ## Compositions and dilation (Milestone 3)
@@ -77,3 +77,21 @@ Choices made where the brief was open or ambiguous, with the reason.
 47. **200 % zoom is checked as a 683 × 384 window** (a 1366 × 768 laptop at 200 %): the narrow layout takes over and nothing is cut off.
 48. **Linked highlighting from the figure uses wide invisible strokes** along thin lines (mapping lines, radii, segments), so they are easy to point at; the visible lines stay thin.
 49. **On paper, figures scale to the sheet** (at most 9.5 cm high) instead of keeping their screen size; `npm run print-pdf` makes the A4 proof.
+
+## Stretch goals and polish (after the definition of done)
+
+50. **The teacher's own wording is used on the About page.** The requirement table now quotes the task (summative option 1 for criterion D, plus criterion C) and says which criterion each row belongs to. A list of exact demo links opens the Lab with the numbers already set, so the teacher can check every requirement in one click.
+51. **Scrollytelling is used in one place only: the proof of the 90° rule**, on screens at least 900px wide. Time t is the position of the middle of the window inside step 2, so the triangle turns while that step is read; the figure stays in view (sticky) and keeps its Play button and scrubber. Phones and reduced motion keep the plain figure with steps. A scroll listener is used, not an observer, and nothing appears or fades in.
+52. **"For the curious" is a chapter after "What stays the same", not part of 2.1 or 2.2.** It says that it goes beyond the textbook. It shows only transformations about O, where v = 0, so the whole transformation is the matrix; the matrix shown is the map on screen, so its numbers change during the animation, and det M can be watched passing 0 during a fold.
+53. **The matrix is drawn in HTML, not KaTeX,** so that each column can be pointed at: hovering a column marks its arrow (i′ or j′) in the figure, and the reverse. Elsewhere (Lab, Composition studio, the Example 7 product) matrices are KaTeX.
+54. **Composition order for matrices is written as in function notation:** the step done second is written first (M = M₂ · M₁), as in the code (`compose`) and the textbook's A → A′ → A″ read from the right.
+55. **The 3D flip keeps the brief's projection** (distance d · cos(180° · e), seen from straight above). The polish is a side view next to the figure: the plane edge-on, the mirror as a hinge, the card turning by 180° · e, and the drop from the card to the table that is exactly what the main figure shows. A perspective camera was not added, because it would change the honest distances.
+56. **The Lab's control column is positioned**, so hidden captions for screen readers and KaTeX's hidden MathML stay inside it; before, they made the whole Lab page scroll by about 400px.
+57. **The hero heading is sized by its column** (`13cqi`, container query units), so the longest word "Transformations" never runs into the figure on laptop screens.
+58. **Every page except the Lab ends with a short footer**, and Learn ends with one paragraph of plain links to the other pages instead of stopping after the last table.
+59. **`STUDENT_GUIDE.md` gives headings, questions, a word list and hand checks, not text.** The brief allows headings and pointers; the explanation itself stays the student's.
+60. **The Challenge names its four transformations under the icons.** A learner who is being tested should not have to guess which icon is which; the Composition studio keeps icons only (with names for screen readers), because its step cards are narrow.
+61. **On paper, the table "What stays the same" drops its 760px minimum width** and uses a smaller size, so all seven columns fit on A4.
+62. **`npm run a11y` is a project script**, so the checks of the quality pass can be repeated before submitting.
+63. **A label that would sit on another label first turns around its own vertex** (by 35° or 70°), and is pushed further out only if every nearby side is taken. Pushed out, a label such as B′ could end up nearer to B than to its own point.
+64. **On a phone, the Glossary and the requirements table on About become cards.** Sideways scrolling left the meaning column a few letters wide; as cards, each word reads as the word, its meaning, then Russian and Kazakh side by side. The markup stays a table, so screen readers and wide screens are unchanged.

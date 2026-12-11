@@ -155,7 +155,7 @@ export default function Challenge() {
             check();
           }}
         >
-          <StepEditor index={0} spec={answer} onChange={setAnswer} />
+          <StepEditor index={0} spec={answer} onChange={setAnswer} labelled />
           <div className={s.buttons}>
             <button type="submit" className={s.check}>
               <Icon name="check" size={18} />

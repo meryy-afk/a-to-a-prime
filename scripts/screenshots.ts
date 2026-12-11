@@ -18,6 +18,8 @@ const ROUTES: [string, string, boolean][] = [
   ['learn-reflection', '#/?to=reflection', false],
   ['learn-dilation', '#/?to=dilation', false],
   ['learn-invariants', '#/?to=invariants', false],
+  ['learn-matrices', '#/?to=matrices', false],
+  ['lab-flip', '#/lab?shape=F&op=reflect&line=x%3Dh&h=-1&mode=flip', false],
   ['lab-rotate', '#/lab', false],
   ['lab-translate', '#/lab?shape=triangle&op=translate&a=-5&b=-3', false],
   ['lab-reflect', '#/lab?shape=F&op=reflect&line=y%3Dx', false],
@@ -70,6 +72,17 @@ async function main() {
         await page.waitForLoadState('networkidle');
         await page.evaluate(() => document.fonts.ready);
         await page.waitForTimeout(400);
+        const tall = whole ? await page.evaluate(() => document.documentElement.scrollHeight) : 0;
+        if (tall > 12000) {
+          // Chromium cannot capture one picture taller than about 16 000 px, so long pages are saved in parts.
+          for (let y = 0, i = 1; y < tall; y += 6000, i++) {
+            await page.evaluate((top) => window.scrollTo(0, top), y);
+            await page.waitForTimeout(150);
+            await page.screenshot({ path: `qa/${name}-part${i}_${vpName}_${theme}.png`, fullPage: true, clip: { x: 0, y, width, height: Math.min(6000, tall - y) } });
+            count++;
+          }
+          continue;
+        }
         await page.screenshot({ path: `qa/${name}_${vpName}_${theme}.png`, fullPage: whole });
         count++;
       }

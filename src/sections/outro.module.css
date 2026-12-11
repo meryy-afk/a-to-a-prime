@@ -1,0 +1,7 @@
+.outro {
+  padding-bottom: var(--s-6);
+}
+
+.outro h2 {
+  max-width: none;
+}

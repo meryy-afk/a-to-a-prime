@@ -7,6 +7,7 @@ import { SHAPE_ORDER, shapeLabel, type ShapeId } from '../../content/shapes';
 import { fmtScale, lineEquation, num, translationSentence } from '../../math/format';
 import { dilationType, lineFromSpec, type Op } from '../../math/transforms';
 import { Button } from '../../ui/Button';
+import { FlipSideView } from '../../figure/FlipSideView';
 import { NumberField } from '../../ui/NumberField';
 import { Segmented } from '../../ui/Segmented';
 import { Slider } from '../../ui/Slider';
@@ -68,7 +69,7 @@ export function OpPicker({ state, dispatch }: Props) {
           { value: 'translate', label: 'Translate', icon: 'translate', hint: 'Translation (key 1)' },
           { value: 'rotate', label: 'Rotate', icon: 'rotate', hint: 'Rotation (key 2)' },
           { value: 'reflect', label: 'Reflect', icon: 'reflect', hint: 'Reflection (key 3)' },
-          { value: 'dilate', label: 'Dilate', icon: 'dilate', hint: 'Dilation (key 4)' },
+          { value: 'dilate', label: 'Dilate', icon: 'dilate', hint: 'Dilation, a homothetic transformation: enlarge or reduce (key 4)' },
         ]}
         onChange={(op) => dispatch({ type: 'set', patch: { op } })}
       />
@@ -76,7 +77,7 @@ export function OpPicker({ state, dispatch }: Props) {
   );
 }
 
-export function Params({ state, dispatch }: Props) {
+export function Params({ state, dispatch, flipProgress }: Props & { flipProgress?: number }) {
   const set = useCallback((patch: Partial<LabState>) => dispatch({ type: 'set', patch }), [dispatch]);
   switch (state.op) {
     case 'translate':
@@ -84,7 +85,7 @@ export function Params({ state, dispatch }: Props) {
     case 'rotate':
       return <RotateParams state={state} set={set} />;
     case 'reflect':
-      return <ReflectParams state={state} set={set} />;
+      return <ReflectParams state={state} set={set} flipProgress={flipProgress} />;
     case 'dilate':
       return <DilateParams state={state} set={set} />;
   }
@@ -180,7 +181,7 @@ const LINE_OPTIONS: { value: LineKind; label: string }[] = [
   { value: 'two-points', label: 'Two points' },
 ];
 
-function ReflectParams({ state, set }: { state: LabState; set: SetFn }) {
+function ReflectParams({ state, set, flipProgress }: { state: LabState; set: SetFn; flipProgress?: number }) {
   const line = lineFromSpec(lineSpecOf(state));
   return (
     <div className={s.params}>
@@ -232,6 +233,7 @@ function ReflectParams({ state, set }: { state: LabState; set: SetFn }) {
           ? 'Each point slides straight across the mirror. Halfway, the figure lies flat on the line: no sliding or turning inside the plane can reverse orientation.'
           : 'The plane turns over like a card about the mirror line. The hatched red is the back of the card.'}
       </p>
+      {state.reflectMode === 'flip' && flipProgress !== undefined && <FlipSideView e={flipProgress} />}
     </div>
   );
 }

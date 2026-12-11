@@ -99,19 +99,46 @@
   padding-left: 1.4em;
 }
 
-.steps li {
+.steps li + li {
+  margin-top: var(--s-2);
+}
+
+.stepBody {
   padding: var(--s-1) var(--s-2);
   margin-left: calc(-1 * var(--s-2));
   border-radius: 4px;
   transition: background-color var(--dur-ui) var(--ease-ui);
 }
 
-.steps li + li {
-  margin-top: var(--s-2);
+.stepBody[data-on='true'] {
+  background: var(--highlight);
 }
 
-.steps li[data-on='true'] {
-  background: var(--highlight);
+/*
+ * Scrollytelling (wide screens only): the steps are spaced out and the figure
+ * stays in view. The figure turns while the middle of the window passes
+ * through step 2, so step 2 gets the most room.
+ */
+.proof[data-scroll='true'] {
+  align-items: stretch;
+}
+
+.proof[data-scroll='true'] .steps > li {
+  padding-bottom: 26vh;
+}
+
+.proof[data-scroll='true'] .steps > li:nth-child(2) {
+  padding-bottom: 44vh;
+}
+
+.proof[data-scroll='true'] .steps > li:last-child {
+  padding-bottom: 8vh;
+}
+
+.proof[data-scroll='true'] .proofFigure {
+  position: sticky;
+  top: calc(var(--topbar-h) + var(--s-6));
+  align-self: start;
 }
 
 .proofFigure {
@@ -151,4 +178,6 @@
 @media print {
   .figureCol { position: static; }
   .inlineButton { display: none; }
+  .proof[data-scroll='true'] .steps > li { padding-bottom: 0; }
+  .proof[data-scroll='true'] .proofFigure { position: static; }
 }

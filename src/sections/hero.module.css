@@ -12,6 +12,8 @@
 .text {
   grid-column: 1 / span 5;
   padding-top: var(--s-7);
+  /* the heading is sized by this column, so its longest word never runs into the figure */
+  container-type: inline-size;
 }
 
 .figure {
@@ -48,6 +50,8 @@
 
 .text h1 {
   margin: 0;
+  /* "Transformations" is about 7.3em wide in Plex Sans 600: 13cqi keeps it inside the column */
+  font-size: min(clamp(2.75rem, 7vw, 5.5rem), 13cqi);
 }
 
 .lede {

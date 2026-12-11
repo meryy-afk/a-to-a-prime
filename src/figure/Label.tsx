@@ -36,12 +36,25 @@ export const placeLabels = (screen: Vec[], offset: number, avoid: PlacedLabel[] 
     // At a reflex vertex the outside is the other way.
     const turn = a.x * b.y - a.y * b.x;
     if (n >= 3 && Math.sign(turn) === orient) dir = { x: -dir.x, y: -dir.y };
-    let pos = { x: p.x + dir.x * offset, y: p.y + dir.y * offset };
-    // push further out if it would sit on another label
-    for (let k = 0; k < 3; k++) {
-      const clash = [...avoid, ...placed].some((q) => Math.hypot(q.x - pos.x, q.y - pos.y) < minGap);
-      if (!clash) break;
-      pos = { x: pos.x + dir.x * minGap * 0.8, y: pos.y + dir.y * minGap * 0.8 };
+    const others = [...avoid, ...placed];
+    const free = (q: Vec) => others.every((o) => Math.hypot(o.x - q.x, o.y - q.y) >= minGap);
+    // First try turning the label around its own vertex, so it stays next to its point;
+    // only if every nearby side is taken, push it further out.
+    let pos: Vec | undefined;
+    for (const deg of [0, 35, -35, 70, -70]) {
+      const r = (deg * Math.PI) / 180;
+      const d = { x: dir.x * Math.cos(r) - dir.y * Math.sin(r), y: dir.x * Math.sin(r) + dir.y * Math.cos(r) };
+      const q = { x: p.x + d.x * offset, y: p.y + d.y * offset };
+      if (free(q)) {
+        pos = q;
+        break;
+      }
+    }
+    if (!pos) {
+      pos = { x: p.x + dir.x * offset, y: p.y + dir.y * offset };
+      for (let k = 0; k < 3 && !free(pos); k++) {
+        pos = { x: pos.x + dir.x * minGap * 0.8, y: pos.y + dir.y * minGap * 0.8 };
+      }
     }
     placed.push(pos);
   }
@@ -100,6 +113,7 @@ export function PointLabel({
   dy = -10,
   anchor = 'start',
   avoid,
+  variant = 'ink',
 }: {
   at: Vec;
   text: string;
@@ -108,6 +122,8 @@ export function PointLabel({
   anchor?: 'start' | 'middle' | 'end';
   /** Screen points (other labels, vertices) to keep away from. When given, the label picks the freest of 8 directions. */
   avoid?: Vec[];
+  /** Pen colour of the label: ink (default), blue for the preimage, red for the image. */
+  variant?: 'ink' | 'pre' | 'img';
 }) {
   const { toScreen, labelScale } = usePlane();
   const s = toScreen(at);
@@ -133,7 +149,7 @@ export function PointLabel({
   }
   return (
     <text
-      className={`${f.label} ${f.labelInk}`}
+      className={`${f.label} ${variant === 'pre' ? f.labelPre : variant === 'img' ? f.labelImg : f.labelInk}`}
       x={x}
       y={y}
       fontSize={16 * labelScale}

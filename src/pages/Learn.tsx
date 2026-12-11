@@ -13,6 +13,8 @@ import { Reflection } from '../sections/Reflection';
 import { Compositions } from '../sections/Compositions';
 import { Dilation } from '../sections/Dilation';
 import { Invariants } from '../sections/Invariants';
+import { Matrices } from '../sections/Matrices';
+import { Outro } from '../sections/Outro';
 import s from './learn.module.css';
 
 const TICKS = [
@@ -32,6 +34,8 @@ export default function Learn() {
       <Compositions />
       <Dilation />
       <Invariants />
+      <Matrices />
+      <Outro />
     </div>
   );
 }

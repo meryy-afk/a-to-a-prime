@@ -28,6 +28,7 @@ import { HighlightPoint, HighlightSegments } from '../figure/Highlight';
 import { HitSegments, Hot } from '../figure/Hot';
 import { useTimeline } from '../figure/useTimeline';
 import { useClock, usePrinting } from '../figure/useClock';
+import { useMediaQuery, useScrollLink } from '../figure/useScrollLink';
 import { useReducedMotion } from '../theme';
 import { Choice, Scrub, Term } from '../ui/Inline';
 import { Tex } from '../ui/Tex';
@@ -315,8 +316,14 @@ function Radii({ center, pre, img, highlight }: { center: Vec; pre: Vec[]; img: 
 function Proof90() {
   const reducedMotion = useReducedMotion();
   const printing = usePrinting();
+  // Scrollytelling on wide screens: scrolling through step 2 turns the triangle.
+  // Phones and reduced motion keep the plain figure with Play, Step and the scrubber.
+  const wide = useMediaQuery('(min-width: 900px)');
+  const scrolly = wide && !reducedMotion;
+  const turnStep = useRef<HTMLLIElement>(null);
   const [P, setP] = useState<Vec>({ x: 4, y: 2 });
   const clock = useClock({ duration: 2400, startAt: reducedMotion ? 1 : 0, steps: 4 });
+  useScrollLink(turnStep, scrolly && !printing, clock.seek);
   const t = printing ? 1 : clock.t;
   const e = easeInOutCubic(t);
   const R = rotate(90 * e);
@@ -327,23 +334,31 @@ function Proof90() {
   const phase = t <= 0 ? 0 : done ? 2 : 1;
 
   return (
-    <div className={r.proof}>
+    <div className={r.proof} data-scroll={scrolly}>
       <div className={r.proofText}>
         <h3>Why the rule is (−y, x)</h3>
+        {scrolly && <p className={r.small}>Scroll down through the steps: the triangle on the right turns as you read step 2.</p>}
         <ol className={r.steps}>
-          <li data-on={phase === 0}>
-            Take <Tex tex={`P(x,\\ y) = P(${texNum(P.x)},\\ ${texNum(P.y)})`} />. Draw the right triangle{' '}
-            <Tex tex="O,\ Q(x,\ 0),\ P" />: a horizontal leg of length <Tex tex="x" /> and a vertical leg of length{' '}
-            <Tex tex="y" />.
+          <li>
+            <div className={r.stepBody} data-on={phase === 0}>
+              Take <Tex tex={`P(x,\\ y) = P(${texNum(P.x)},\\ ${texNum(P.y)})`} />. Draw the right triangle{' '}
+              <Tex tex="O,\ Q(x,\ 0),\ P" />: a horizontal leg of length <Tex tex="x" /> and a vertical leg of length{' '}
+              <Tex tex="y" />.
+            </div>
           </li>
-          <li data-on={phase === 1}>Turn the whole right triangle by 90° counterclockwise about O. The legs turn with it.</li>
-          <li data-on={phase === 2}>
-            The horizontal leg now points up, and the vertical leg now points left. So <Tex tex="P'" /> is{' '}
-            <Tex tex="y" /> units to the left and <Tex tex="x" /> units up:{' '}
-            <Tex tex={`P'(-y,\\ x) = P'(${texNum(-P.y)},\\ ${texNum(P.x)})`} />.
+          <li ref={turnStep}>
+            <div className={r.stepBody} data-on={phase === 1}>
+              Turn the whole right triangle by 90° counterclockwise about O. The legs turn with it.
+            </div>
+          </li>
+          <li>
+            <div className={r.stepBody} data-on={phase === 2}>
+              The horizontal leg now points up, and the vertical leg now points left. So <Tex tex="P'" /> is{' '}
+              <Tex tex="y" /> units to the left and <Tex tex="x" /> units up:{' '}
+              <Tex tex={`P'(-y,\\ x) = P'(${texNum(-P.y)},\\ ${texNum(P.x)})`} />.
+            </div>
           </li>
         </ol>
-        <Transport clock={clock} name="the proof" />
         <p className={r.small}>Drag P to try other points. The argument works in every quadrant, because the signs travel with the legs.</p>
       </div>
       <figure className={r.proofFigure}>
@@ -363,6 +378,7 @@ function Proof90() {
             <Handle at={P} name="Point P" onStart={() => clock.seek(0)} onMove={(p) => { clock.seek(0); setP(p.x === 0 && p.y === 0 ? { x: 1, y: 1 } : p); }} />
           </Plane>
         </div>
+        <Transport clock={clock} name="the proof" />
         <figcaption className={c.caption}>
           {done ? (
             <>

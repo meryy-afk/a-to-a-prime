@@ -1,0 +1,205 @@
+/*
+ * For the curious: matrices.
+ * Layout: a lede, then the figure and a large matrix side by side ("this
+ * picture is these four numbers"), then the product for Example 7 set as a
+ * centred display equation between two short paragraphs.
+ */
+
+.lede {
+  margin-bottom: var(--s-7);
+}
+
+.stage {
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+  gap: var(--s-7);
+  align-items: start;
+}
+
+.figure {
+  margin: 0;
+}
+
+.frame {
+  height: 440px;
+}
+
+/* the right side: sentence, matrix, determinant */
+.board {
+  padding-top: var(--s-2);
+}
+
+.sentence {
+  margin: 0 0 var(--s-6);
+  font-size: 1.15em;
+  line-height: 1.7;
+}
+
+/* The matrix, drawn with two bracket borders so each column can be pointed at. */
+.matrix {
+  display: grid;
+  grid-template-columns: auto auto;
+  grid-template-rows: auto auto;
+  column-gap: var(--s-3);
+  justify-content: start;
+  align-items: center;
+  margin: 0 0 var(--s-5);
+}
+
+.mName {
+  grid-row: 1;
+  font-size: 28px;
+}
+
+.brackets {
+  grid-row: 1;
+  grid-column: 2;
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(4.2ch, auto));
+  column-gap: var(--s-2);
+  padding: var(--s-2) var(--s-3);
+}
+
+/* square brackets: a vertical line with short serifs at the top and bottom */
+.brackets::before,
+.brackets::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 9px;
+  border: 2px solid var(--ink);
+}
+
+.brackets::before {
+  left: 0;
+  border-right: none;
+}
+
+.brackets::after {
+  right: 0;
+  border-left: none;
+}
+
+.col {
+  display: grid;
+  gap: var(--s-1);
+  padding: var(--s-1) var(--s-2);
+  border-radius: var(--r-control);
+  transition: background-color var(--dur-ui) var(--ease-ui);
+}
+
+.col[data-on='true'] {
+  background: var(--highlight);
+}
+
+.entry {
+  font-family: var(--font-math-main);
+  font-size: 34px;
+  line-height: 1.25;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  color: var(--img);
+  min-width: 2.6ch;
+}
+
+/* "i′" and "j′" under the columns */
+.colNames {
+  grid-row: 2;
+  grid-column: 2;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(4.2ch, auto));
+  column-gap: var(--s-2);
+  padding: var(--s-1) var(--s-3) 0;
+  font-family: var(--font-math-main);
+  font-size: 18px;
+  color: var(--img);
+}
+
+.colNames > span {
+  text-align: right;
+  padding: 0 var(--s-2);
+  border-radius: 4px;
+}
+
+.colNames > span[data-on='true'] {
+  background: var(--highlight);
+}
+
+.det {
+  margin: 0 0 var(--s-2);
+  font-size: 1.1em;
+}
+
+.reading {
+  margin: 0 0 var(--s-4);
+}
+
+.small {
+  margin: 0;
+  padding-top: var(--s-3);
+  border-top: var(--hairline);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+/* the images of the grid lines: thin pencil */
+.warp {
+  stroke: var(--pencil);
+  stroke-width: 0.75;
+  stroke-opacity: 0.55;
+  fill: none;
+  pointer-events: none;
+}
+
+/* ---------- composition as a product ---------- */
+.product {
+  margin-top: var(--s-9);
+  padding-top: var(--s-6);
+  border-top: var(--hairline);
+}
+
+.productText {
+  max-width: 680px;
+}
+
+.productText h3 {
+  margin-top: 0;
+}
+
+.productText p {
+  margin: 0 0 var(--s-4);
+}
+
+.equation {
+  max-width: 680px;
+  margin: var(--s-5) 0 var(--s-6);
+  overflow-x: auto;
+  overflow-y: hidden;
+  font-size: 1.1em;
+}
+
+@media (max-width: 899px) {
+  .stage {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s-6);
+  }
+
+  .frame {
+    height: 340px;
+  }
+
+  .entry {
+    font-size: 28px;
+  }
+}
+
+@media print {
+  .col[data-on='true'],
+  .colNames > span[data-on='true'] {
+    background: none;
+  }
+}

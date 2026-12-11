@@ -21,7 +21,7 @@ import { Toggle } from '../ui/Toggle';
 import { Icon } from '../ui/icons';
 import { LabFigure } from './lab/LabFigure';
 import { OpPicker, Params, ShapePicker } from './lab/Controls';
-import { CoordTable, InvariantsPanel, RulePanel } from './lab/Panels';
+import { CoordTable, InvariantsPanel, MatrixPanel, RulePanel } from './lab/Panels';
 import { fromQuery, reducer, specOf, specKey, toQuery, type LabState } from './lab/labState';
 import s from './lab/Lab.module.css';
 
@@ -356,7 +356,7 @@ export default function Lab({ query }: { query: URLSearchParams }) {
         </button>
         <div className={s.controlsBody}>
           <OpPicker state={state} dispatch={dispatch} />
-          <Params state={state} dispatch={dispatch} />
+          <Params state={state} dispatch={dispatch} flipProgress={tl.readout.op === 'reflect' ? tl.readout.progress : undefined} />
 
           <div className={s.actions}>
             <Button icon="chain" label="Use image as new preimage" onClick={chain} />
@@ -373,6 +373,9 @@ export default function Lab({ query }: { query: URLSearchParams }) {
             <p className={s.hint} style={{ marginTop: 'var(--s-3)' }}>
               Measured live: the red figure on screen compared with the blue preimage.
             </p>
+          </Panel>
+          <Panel title="Matrix, for the curious" defaultOpen={false}>
+            <MatrixPanel spec={spec} />
           </Panel>
 
           <ShapePicker state={state} dispatch={dispatch} />

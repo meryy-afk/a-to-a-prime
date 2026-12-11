@@ -4,6 +4,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) clamp(340px, 30vw, 440px);
   height: calc(100svh - var(--topbar-h));
+  overflow: hidden;
   font-family: var(--font-sans);
 }
 
@@ -117,6 +118,9 @@
 
 /* the control column */
 .controls {
+  /* positioned, so hidden captions and KaTeX's hidden MathML stay inside this scrolling column
+     instead of making the whole page scroll */
+  position: relative;
   min-height: 0;
   overflow-y: auto;
   overscroll-behavior: contain;

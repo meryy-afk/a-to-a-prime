@@ -30,22 +30,26 @@
   white-space: nowrap;
 }
 
-.wordmark .prime {
+.wordmark .prime,
+.footMark .prime {
   font-family: var(--font-serif);
   font-style: normal;
 }
 
-.wordmark .arrow {
+.wordmark .arrow,
+.footMark .arrow {
   font-family: var(--font-math-main);
   font-style: normal;
   color: var(--ink-2);
 }
 
-.wordmark .imgLetter {
+.wordmark .imgLetter,
+.footMark .imgLetter {
   color: var(--img);
 }
 
-.wordmark .preLetter {
+.wordmark .preLetter,
+.footMark .preLetter {
   color: var(--pre);
 }
 
@@ -143,4 +147,45 @@
 
 :global(:root[data-present='true']) .main {
   min-height: 100svh;
+}
+
+/* ---------- footer: one hairline and two short lines, on every page but the Lab ---------- */
+.footer {
+  max-width: var(--content-max);
+  margin: var(--s-8) auto 0;
+  padding: var(--s-5) var(--s-5) var(--s-7) var(--s-7);
+  border-top: var(--hairline);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--s-3) var(--s-6);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  color: var(--ink-2);
+}
+
+.footer p {
+  margin: 0;
+}
+
+.footer p:last-child {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2) var(--s-5);
+}
+
+.footMark {
+  margin-right: var(--s-3);
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.3em;
+  font-family: var(--font-math);
+  font-style: italic;
+  font-size: 17px;
+}
+
+@media (max-width: 899px) {
+  .footer {
+    padding-left: var(--s-5);
+  }
 }

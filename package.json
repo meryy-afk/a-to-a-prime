@@ -13,7 +13,8 @@
     "shots": "tsx scripts/screenshots.ts",
     "typecheck": "tsc -b",
     "og": "tsx scripts/og-image.ts",
-    "print-pdf": "tsx scripts/print-pdf.ts"
+    "print-pdf": "tsx scripts/print-pdf.ts",
+    "a11y": "tsx scripts/a11y-check.ts"
   },
   "dependencies": {
     "@fontsource-variable/source-serif-4": "^5.3.2",
