@@ -1,0 +1,129 @@
+/* Reflection: a narrow text column with the controls on the left, a large figure on the right. */
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+  gap: var(--s-7);
+  align-items: start;
+}
+
+.textCol > p {
+  margin: 0 0 var(--s-4);
+}
+
+.equation {
+  margin: var(--s-4) 0 var(--s-5) !important;
+  font-family: var(--font-sans);
+  font-size: 16px;
+}
+
+.live {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  color: var(--ink-2);
+}
+
+.figure {
+  margin: 0;
+}
+
+.frame {
+  height: 540px;
+}
+
+.why {
+  max-width: 760px;
+  margin: var(--s-8) 0 0;
+}
+
+.whyLead {
+  margin: 0;
+  font-size: 1.05em;
+}
+
+/* the y = x proof: figure on the left, reasoning on the right */
+.proof {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: var(--s-7);
+  align-items: start;
+  margin-top: var(--s-8);
+}
+
+.proofFigure {
+  margin: 0;
+}
+
+.proofFrame {
+  height: 380px;
+}
+
+.proofText h3 {
+  margin-top: 0;
+}
+
+.steps {
+  margin: 0;
+  padding-left: 1.4em;
+}
+
+.steps li + li {
+  margin-top: var(--s-3);
+}
+
+.rulesTitle {
+  margin-top: var(--s-8) !important;
+}
+
+.rulesRow {
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+  gap: var(--s-7);
+  align-items: start;
+}
+
+.rulesTable {
+  margin-top: 0;
+}
+
+.rulesRow > div {
+  margin-top: 0;
+}
+
+/* hands: text and figure */
+.hands {
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+  gap: var(--s-7);
+  align-items: center;
+  margin-top: var(--s-8);
+}
+
+.handsText h3 {
+  margin-top: 0;
+}
+
+.handsFigure {
+  margin: 0;
+}
+
+.handsFrame {
+  height: 300px;
+}
+
+@media (max-width: 899px) {
+  .layout,
+  .proof,
+  .rulesRow,
+  .hands {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s-5);
+  }
+
+  .frame {
+    height: 400px;
+  }
+
+  .proofFrame {
+    height: 320px;
+  }
+}

@@ -1,0 +1,49 @@
+.learn {
+  padding-bottom: var(--s-10);
+}
+
+/* the progress rail at the left edge */
+.rail {
+  position: fixed;
+  left: var(--s-4);
+  top: calc(var(--topbar-h) + var(--s-5));
+  bottom: var(--s-5);
+  width: 2px;
+  background: var(--grid-minor);
+  z-index: 5;
+}
+
+.fill {
+  position: absolute;
+  inset: 0;
+  background: var(--ink);
+  transform-origin: top;
+}
+
+.tick {
+  position: absolute;
+  left: -4px;
+  width: 10px;
+  height: 0;
+  border-top: 1.5px solid var(--grid-major);
+}
+
+.tick[data-passed='true'] {
+  border-top-color: var(--ink);
+}
+
+.tick span {
+  position: absolute;
+  left: 14px;
+  top: -9px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-2);
+}
+
+@media (max-width: 899px) {
+  .rail {
+    display: none;
+  }
+}

@@ -1,0 +1,301 @@
+/**
+ * Terms in English, Russian and Kazakh.
+ *
+ * The Russian and Kazakh words come ONLY from the "Terminology" boxes of the
+ * textbook, as listed in the brief (section 7.4). Nothing here is invented.
+ * `check: true` marks a Kazakh entry that was partly unreadable in the scan:
+ * the student must check it against the book. `null` means the word was not
+ * readable or is not in the textbook's list.
+ */
+export interface Term {
+  id: string;
+  en: string;
+  definition: string;
+  ru: string | null;
+  kk: string | null;
+  /** The Kazakh entry must be checked against the book. */
+  check?: boolean;
+  /** Listed in the textbook's "Terminology" boxes. */
+  textbook: boolean;
+}
+
+export const TERMS: Term[] = [
+  {
+    id: 'transformation',
+    en: 'transformation',
+    definition: 'A rule that sends every point of the plane to exactly one point.',
+    ru: 'преобразование',
+    kk: 'түрлендіру',
+    textbook: true,
+  },
+  {
+    id: 'preimage',
+    en: 'preimage',
+    definition: 'The figure before the transformation (drawn in blue here).',
+    ru: null,
+    kk: null,
+    textbook: false,
+  },
+  {
+    id: 'image',
+    en: 'image',
+    definition: 'The figure after the transformation (drawn in red). A point A goes to its image A′.',
+    ru: null,
+    kk: null,
+    textbook: false,
+  },
+  {
+    id: 'translation',
+    en: 'translation',
+    definition: 'Every point moves the same distance in the same direction: (x, y) → (x + a, y + b).',
+    ru: 'смещение',
+    kk: null,
+    check: true,
+    textbook: true,
+  },
+  {
+    id: 'slide',
+    en: 'slide',
+    definition: 'An everyday word for a translation.',
+    ru: 'двигать',
+    kk: 'жылжыту',
+    textbook: true,
+  },
+  {
+    id: 'translation-vector',
+    en: 'translation vector',
+    definition: 'The arrow (a, b) that tells how far a translation moves every point.',
+    ru: null,
+    kk: null,
+    textbook: false,
+  },
+  {
+    id: 'rotation',
+    en: 'rotation',
+    definition: 'Every point turns by the same angle about a fixed point, the center of rotation.',
+    ru: 'поворот',
+    kk: 'бұру',
+    textbook: true,
+  },
+  {
+    id: 'center-of-rotation',
+    en: 'center of rotation',
+    definition: 'The one point that does not move in a rotation.',
+    ru: null,
+    kk: null,
+    textbook: false,
+  },
+  {
+    id: 'angle-of-rotation',
+    en: 'angle of rotation',
+    definition: 'How far every point turns. Positive angles turn counterclockwise.',
+    ru: null,
+    kk: null,
+    textbook: false,
+  },
+  {
+    id: 'counterclockwise',
+    en: 'counterclockwise',
+    definition: 'Turning the opposite way to the hands of a clock. This is the positive direction.',
+    ru: 'против часовой стрелки',
+    kk: 'сағат тіліне қарсы',
+    textbook: true,
+  },
+  {
+    id: 'clockwise',
+    en: 'clockwise',
+    definition: 'Turning the same way as the hands of a clock. A negative angle turns clockwise.',
+    ru: null,
+    kk: null,
+    textbook: false,
+  },
+  {
+    id: 'origin',
+    en: 'origin',
+    definition: 'The point O(0, 0), where the x-axis and the y-axis cross.',
+    ru: 'начало',
+    kk: 'санақ басы',
+    textbook: true,
+  },
+  {
+    id: 'horizontal',
+    en: 'horizontal',
+    definition: 'Parallel to the x-axis.',
+    ru: 'горизонтальный',
+    kk: 'көлденең',
+    textbook: true,
+  },
+  {
+    id: 'vertical',
+    en: 'vertical',
+    definition: 'Parallel to the y-axis.',
+    ru: 'вертикальный',
+    kk: 'тік',
+    textbook: true,
+  },
+  {
+    id: 'reflection',
+    en: 'reflection',
+    definition: 'Every point goes to the other side of a line, at the same distance from it.',
+    ru: 'осевая симметрия',
+    kk: 'осьтік симметрия',
+    check: true,
+    textbook: true,
+  },
+  {
+    id: 'line-of-reflection',
+    en: 'line of reflection (mirror line)',
+    definition: 'The line that a reflection uses. It is the perpendicular bisector of every segment BB′.',
+    ru: null,
+    kk: null,
+    textbook: false,
+  },
+  {
+    id: 'perpendicular-bisector',
+    en: 'perpendicular bisector',
+    definition: 'The line that cuts a segment in half at a right angle.',
+    ru: null,
+    kk: null,
+    textbook: false,
+  },
+  {
+    id: 'mirror-images',
+    en: 'mirror images',
+    definition: 'Two figures that are reflections of each other, like a left and a right hand.',
+    ru: 'зеркальное отражение',
+    kk: 'айна кескіні',
+    textbook: true,
+  },
+  {
+    id: 'chiral',
+    en: 'chiral',
+    definition: 'Not the same as its own mirror image, whatever way you turn it (like a hand).',
+    ru: 'хиральный',
+    kk: 'хиральды',
+    textbook: true,
+  },
+  {
+    id: 'symmetry',
+    en: 'symmetry',
+    definition: 'A transformation that maps a figure onto itself.',
+    ru: 'симметрия',
+    kk: 'симметрия',
+    textbook: true,
+  },
+  {
+    id: 'isometry',
+    en: 'isometry',
+    definition: 'A transformation that keeps all distances. The image is congruent to the preimage.',
+    ru: 'изометрия',
+    kk: null,
+    check: true,
+    textbook: true,
+  },
+  {
+    id: 'congruent',
+    en: 'congruent',
+    definition: 'Same size and same shape.',
+    ru: null,
+    kk: null,
+    textbook: false,
+  },
+  {
+    id: 'composition',
+    en: 'composition of transformations',
+    definition: 'Doing one transformation and then another one to the image.',
+    ru: 'композиция преобразований',
+    kk: 'түрлендірулер композициясы',
+    textbook: true,
+  },
+  {
+    id: 'glide-reflection',
+    en: 'glide reflection',
+    definition: 'A translation followed by a reflection in a line parallel to the translation.',
+    ru: 'скользящее отражение',
+    kk: 'жылжымалы көрініс',
+    check: true,
+    textbook: true,
+  },
+  {
+    id: 'dilation',
+    en: 'dilation (homothetic transformation)',
+    definition: 'Every point moves along the ray from a center C so that CA′ = k · CA.',
+    ru: null,
+    kk: null,
+    textbook: false,
+  },
+  {
+    id: 'center-of-dilation',
+    en: 'center of dilation',
+    definition: 'The fixed point of a dilation. Each point, its image and the center are collinear.',
+    ru: null,
+    kk: null,
+    textbook: false,
+  },
+  {
+    id: 'scale-factor',
+    en: 'scale factor',
+    definition: 'The number k of a dilation. Lengths are multiplied by |k| and areas by k².',
+    ru: 'масштабный коэффициент',
+    kk: 'масштабты коэффициент',
+    textbook: true,
+  },
+  {
+    id: 'enlargement',
+    en: 'enlargement',
+    definition: 'A dilation with |k| > 1: the image is bigger.',
+    ru: 'укрупнение',
+    kk: 'ұлғайту',
+    textbook: true,
+  },
+  {
+    id: 'reduction',
+    en: 'reduction',
+    definition: 'A dilation with 0 < |k| < 1: the image is smaller.',
+    ru: 'сокращение',
+    kk: 'қысқарту',
+    textbook: true,
+  },
+  {
+    id: 'congruence-transformation',
+    en: 'congruence transformation',
+    definition: 'A dilation with |k| = 1: the image is congruent to the preimage.',
+    ru: null,
+    kk: null,
+    textbook: false,
+  },
+  {
+    id: 'similar',
+    en: 'similar',
+    definition: 'Same shape, possibly a different size. A dilation gives a similar image.',
+    ru: null,
+    kk: null,
+    textbook: false,
+  },
+  {
+    id: 'collinear',
+    en: 'collinear',
+    definition: 'Lying on one straight line.',
+    ru: null,
+    kk: null,
+    textbook: false,
+  },
+  {
+    id: 'invariant-point',
+    en: 'invariant point',
+    definition: 'A point that is its own image: A′ = A.',
+    ru: null,
+    kk: null,
+    textbook: false,
+  },
+  {
+    id: 'orientation',
+    en: 'orientation',
+    definition: 'The turning direction of A → B → C (counterclockwise or clockwise). A reflection reverses it.',
+    ru: null,
+    kk: null,
+    textbook: false,
+  },
+];
+
+export const termById = (id: string): Term | undefined => TERMS.find((t) => t.id === id);

@@ -37,3 +37,14 @@ Choices made where the brief was open or ambiguous, with the reason.
 
 20. **Screenshots use the installed Microsoft Edge** through Playwright (`channel: 'msedge'`), because the bundled Chromium was not installed on this computer and downloading browsers was avoided.
 21. **The console check in the screenshot script** counts only messages from the site itself; Edge prints its own "unload is not allowed" warning on blank pages, which is not ours.
+
+## Learn chapters (Milestone 2)
+
+22. **Links to chapters use `#/?to=rotation`.** Hash routing already uses the part after `#`, so a plain `#rotation` would be read as a page. The Learn page scrolls to the chapter named in `to`.
+23. **Figures in the chapters start at their final state** (the image already drawn). They animate when the reader changes a value or presses Play. This avoids entrance animations, which the brief bans.
+24. **The hero loop finishes the move in progress** after the first touch or key press, and only then stops, so the triangle never freezes halfway.
+25. **The chapters use the textbook's own figures:** DEFG from Example 2 (with E(3, 1)) for translation, ABCD from Example 4 for rotation, MNP from Example 6a for reflection.
+26. **Russian and Kazakh words in margin notes come only from the textbook lists in the brief.** A Kazakh word marked (?) there is not shown; the note says "Kazakh: check in the textbook" instead.
+27. **Chirality is shown with hands only**, not with limonene: the brief allows the molecule only if it is drawn exactly right, and a hand outline teaches the same idea without that risk. The hands are drawn from the back, so the left hand (thumb on the right) is on the left.
+28. **The 90° proof uses a scrubber and Play, not scrolling.** Scroll-linked animation is optional in the brief; a scrubber is always usable and also works with reduced motion.
+29. **Linked words are marked with a highlighter stroke** under the lower part of the word; hovering or focusing the word highlights its object in the figure.

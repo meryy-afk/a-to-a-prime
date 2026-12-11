@@ -313,3 +313,46 @@
   font-variant-numeric: tabular-nums;
   fill: var(--paper);
 }
+
+/* graphs of functions */
+.curvePre {
+  stroke: var(--pre);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+  fill: none;
+  pointer-events: none;
+}
+
+.curveImg {
+  stroke: var(--img);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+  fill: none;
+  pointer-events: none;
+}
+
+/* a protractor ring around a center of rotation */
+.dial {
+  fill: none;
+  stroke: var(--pencil);
+  stroke-width: 1;
+  pointer-events: none;
+}
+
+.dialMajor {
+  stroke: var(--pencil);
+  stroke-width: 1.25;
+  pointer-events: none;
+}
+
+/* plain words inside a figure (not math, so not italic) */
+.figText {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  fill: var(--ink-2);
+  paint-order: stroke;
+  stroke: var(--paper);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+  pointer-events: none;
+}

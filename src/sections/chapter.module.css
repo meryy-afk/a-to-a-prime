@@ -1,0 +1,338 @@
+/*
+ * Shared pieces of the Learn chapters. Each chapter adds its own layout in its
+ * own CSS module; these classes only keep recurring components consistent.
+ */
+
+.chapter {
+  margin-top: var(--s-10);
+  scroll-margin-top: calc(var(--topbar-h) + var(--s-5));
+}
+
+.inner {
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding: 0 var(--s-5) 0 var(--s-7);
+}
+
+/* "2.1 A" above the heading */
+.label {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  color: var(--ink-2);
+  margin: 0 0 var(--s-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.chapter h2 {
+  margin: 0 0 var(--s-5);
+  max-width: 22ch;
+}
+
+.chapter h3 {
+  margin: var(--s-7) 0 var(--s-3);
+}
+
+/* the reading column (flow-root keeps a margin note inside it, so it never runs into the next figure) */
+.text {
+  max-width: 680px;
+  display: flow-root;
+}
+
+.text > p,
+.text > ul,
+.text > ol {
+  margin: 0 0 var(--s-4);
+}
+
+.text ul {
+  padding-left: 1.2em;
+}
+
+.text li + li {
+  margin-top: var(--s-1);
+}
+
+/* ---------- sidenotes: in the margin from 1100px ---------- */
+.sidenote {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ink-2);
+  margin: 0 0 var(--s-4);
+}
+
+.snToggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-1);
+  min-height: 32px;
+  padding: 0 var(--s-2) 0 var(--s-1);
+  border: none;
+  border-radius: var(--r-control);
+  background: var(--tint);
+  color: var(--ink-2);
+  font: inherit;
+  font-size: 13px;
+}
+
+.snToggle svg {
+  transform: rotate(-90deg);
+  transition: transform var(--dur-ui) var(--ease-ui);
+}
+
+.sidenote[data-open='true'] .snToggle svg {
+  transform: rotate(0deg);
+}
+
+.snTitle {
+  display: none;
+  margin: 0 0 var(--s-1);
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.snBody {
+  display: none;
+  padding: var(--s-2) 0 0 var(--s-1);
+}
+
+.sidenote[data-open='true'] .snBody {
+  display: block;
+}
+
+.snBody p {
+  margin: 0 0 var(--s-2);
+}
+
+@media (min-width: 1100px) {
+  .sidenote {
+    float: right;
+    clear: right;
+    width: 232px;
+    margin: var(--s-1) -280px var(--s-4) 0;
+    padding-top: var(--s-2);
+    border-top: var(--hairline);
+  }
+
+  .snToggle {
+    display: none;
+  }
+
+  .snTitle {
+    display: block;
+  }
+
+  .snBody {
+    display: block;
+    padding: 0;
+  }
+
+  .snInline {
+    float: none;
+    width: auto;
+    max-width: 680px;
+    margin: var(--s-5) 0;
+  }
+}
+
+.termLine {
+  margin: 0 0 var(--s-2);
+}
+
+.termEn {
+  color: var(--ink);
+}
+
+.termLang {
+  font-size: 12px;
+  color: var(--ink-2);
+}
+
+/* ---------- rule box ---------- */
+.rule {
+  margin: var(--s-5) 0;
+  padding: var(--s-4) var(--s-5);
+  border-radius: var(--r-panel);
+  background: var(--paper-2);
+  overflow-x: auto;
+}
+
+.ruleTitle {
+  margin: 0 0 var(--s-2);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  color: var(--ink-2);
+}
+
+.rule :global(.katex) {
+  font-size: 1.1em;
+}
+
+/* ---------- common mistake, sense check ---------- */
+.mistake,
+.sense {
+  margin: var(--s-6) 0;
+  padding: var(--s-1) 0 var(--s-1) var(--s-5);
+  border-left: 2px solid var(--grid-major);
+}
+
+.mistake p,
+.sense p {
+  margin: 0 0 var(--s-2);
+}
+
+.mistakeTitle {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* ---------- figures ---------- */
+.figure {
+  margin: var(--s-6) 0;
+}
+
+.frame {
+  position: relative;
+  border: var(--hairline);
+  border-radius: var(--r-panel);
+  background: var(--paper);
+  overflow: hidden;
+}
+
+.caption {
+  margin: var(--s-2) 0 0;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ink-2);
+  max-width: 68ch;
+}
+
+.figControls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2) var(--s-4);
+  margin-top: var(--s-3);
+  font-family: var(--font-sans);
+  font-size: 15px;
+}
+
+.readout {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+
+/* a small legend line under a figure: blue = preimage, red = image */
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-1) var(--s-4);
+  margin: var(--s-2) 0 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  color: var(--ink-2);
+}
+
+.swatchPre,
+.swatchImg,
+.swatchPencil,
+.swatchMid {
+  display: inline-block;
+  width: 18px;
+  height: 0;
+  margin-right: var(--s-1);
+  vertical-align: middle;
+  border-top: 2.5px solid var(--pre);
+}
+
+.swatchImg {
+  border-top-color: var(--img);
+}
+
+.swatchPencil {
+  border-top: 1.5px dashed var(--pencil);
+}
+
+.swatchMid {
+  border-top: 2px dashed var(--mid);
+}
+
+/* a table of rules, like the textbook's */
+.rules {
+  width: 100%;
+  border-collapse: collapse;
+  margin: var(--s-4) 0 var(--s-5);
+}
+
+.rules th,
+.rules td {
+  text-align: left;
+  padding: var(--s-2) var(--s-3) var(--s-2) 0;
+  border-bottom: var(--hairline);
+  vertical-align: baseline;
+}
+
+.rules th {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.rules tr[data-on='true'] td,
+.rules tr[data-on='true'] th {
+  background: var(--highlight);
+}
+
+.checks {
+  margin: var(--s-4) 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--font-sans);
+  font-size: 15px;
+}
+
+.checks li {
+  display: flex;
+  align-items: baseline;
+  gap: var(--s-2);
+  padding: var(--s-1) 0;
+}
+
+.checks svg {
+  flex: none;
+  align-self: center;
+}
+
+.ok {
+  color: var(--ink);
+}
+
+.no {
+  color: var(--img);
+}
+
+@media (max-width: 899px) {
+  .chapter {
+    margin-top: calc(var(--s-8) + var(--s-4));
+  }
+
+  .inner {
+    padding: 0 var(--s-4);
+  }
+
+  .rule {
+    padding: var(--s-3) var(--s-4);
+  }
+}

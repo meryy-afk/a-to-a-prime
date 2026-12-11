@@ -57,7 +57,7 @@ export default function App() {
       page = <Lab key={route.id} query={route.query} />;
       break;
     case '/':
-      page = <Learn />;
+      page = <Learn to={route.query.get('to')} navId={route.id} />;
       break;
     case '/about':
       page = <About />;

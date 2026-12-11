@@ -1,0 +1,149 @@
+/* Rotation: the dial stays in view on the left while the text scrolls on the right. */
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: var(--s-7);
+  align-items: start;
+}
+
+.figureCol {
+  position: sticky;
+  top: calc(var(--topbar-h) + var(--s-5));
+}
+
+.figure {
+  margin: 0;
+}
+
+.frame {
+  height: min(560px, calc(100vh - var(--topbar-h) - 180px));
+  min-height: 380px;
+}
+
+.readout {
+  position: absolute;
+  top: var(--s-3);
+  left: var(--s-3);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: var(--s-2) var(--s-3);
+  border-radius: var(--r-control);
+  background: var(--paper);
+  border: var(--hairline);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  color: var(--ink-2);
+  pointer-events: none;
+}
+
+.textCol {
+  max-width: 560px;
+}
+
+.textCol > p {
+  margin: 0 0 var(--s-4);
+}
+
+.sentence {
+  font-size: 1.15em;
+  line-height: 1.7;
+}
+
+.small {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  color: var(--ink-2);
+}
+
+.inlineButton {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  margin: var(--s-1) var(--s-1) 0 0;
+  padding: 0 var(--s-3);
+  border: var(--hairline);
+  border-radius: var(--r-control);
+  background: var(--paper);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  transition: background-color var(--dur-ui) var(--ease-ui);
+}
+
+.inlineButton:hover {
+  background: var(--tint);
+}
+
+.inlineButton:active {
+  transform: translateY(1px);
+}
+
+/* the proof: steps on the left, the turning triangle on the right */
+.proof {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: var(--s-7);
+  align-items: start;
+  margin-top: var(--s-9);
+  padding-top: var(--s-6);
+  border-top: var(--hairline);
+}
+
+.proofText h3 {
+  margin-top: 0;
+}
+
+.steps {
+  margin: 0 0 var(--s-4);
+  padding-left: 1.4em;
+}
+
+.steps li {
+  padding: var(--s-1) var(--s-2);
+  margin-left: calc(-1 * var(--s-2));
+  border-radius: 4px;
+  transition: background-color var(--dur-ui) var(--ease-ui);
+}
+
+.steps li + li {
+  margin-top: var(--s-2);
+}
+
+.steps li[data-on='true'] {
+  background: var(--highlight);
+}
+
+.proofFigure {
+  margin: 0;
+}
+
+.proofFrame {
+  height: 400px;
+}
+
+@media (max-width: 899px) {
+  .layout,
+  .proof {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s-5);
+  }
+
+  .figureCol {
+    position: static;
+    order: 2;
+  }
+
+  .textCol {
+    order: 1;
+  }
+
+  .frame {
+    height: 380px;
+    min-height: 0;
+  }
+
+  .proofFrame {
+    height: 320px;
+  }
+}

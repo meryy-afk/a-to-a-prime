@@ -77,6 +77,8 @@ export interface TimelineOptions extends FrameOptions {
   reducedMotion: boolean;
   /** Called once each time an animation arrives at the image. */
   onArrive?: () => void;
+  /** Where t starts. The Lab starts at 0 and plays; figures in the chapters start at 1 (the image is shown). */
+  initialT?: number;
 }
 
 export interface Timeline {
@@ -103,7 +105,7 @@ export function useTimeline(spec: TransformSpec, opts: TimelineOptions): Timelin
   const { reducedMotion, reflectMode, dilateMode, onArrive } = opts;
   const frameOpts: FrameOptions = { reflectMode, dilateMode };
 
-  const [t, setT] = useState(reducedMotion ? 1 : 0);
+  const [t, setT] = useState(opts.initialT ?? (reducedMotion ? 1 : 0));
   const [playing, setPlaying] = useState(false);
   const [speed, setSpeed] = useState(1);
   const [, force] = useReducer((x: number) => x + 1, 0);

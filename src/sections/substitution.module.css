@@ -1,0 +1,26 @@
+.general {
+  margin-bottom: var(--s-3);
+  font-size: 1.05em;
+}
+
+.general[data-active='true'] :global(.katex-html) {
+  background: var(--highlight);
+  border-radius: 2px;
+}
+
+.detail {
+  margin: calc(-1 * var(--s-2)) 0 var(--s-3);
+  font-size: 0.9em;
+}
+
+/* rows wrap only after an arrow or an equals sign, with a hanging indent */
+.rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rows li {
+  padding: 2px 0 2px 1.25em;
+  text-indent: -1.25em;
+}
