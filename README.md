@@ -16,7 +16,20 @@ npm test           # unit tests: every textbook example and the animation paths
 npm run audit      # style rules and colour contrast (light and dark)
 npm run build      # production build in dist/
 npm run shots      # screenshots at 4 sizes, light and dark, into qa/ (needs Microsoft Edge)
+npm run og         # remake the share image public/og.png and the PNG icons (needs Microsoft Edge)
 ```
+
+## Pages
+
+- `#/` Learn: the chapters on 2.1 and 2.2, each with its own moving figure
+- `#/lab` the Lab: choose a transformation and its numbers, watch every move
+- `#/compose` the Composition studio
+- `#/real-life` six situations from the textbook and beyond
+- `#/challenge` puzzles at three levels
+- `#/glossary` terms in English, Russian and Kazakh
+- `#/about` how the site meets the task, and the template for "How I built it"
+
+The live site: https://meryy-afk.github.io/a-to-a-prime/
 
 ## Publish it
 

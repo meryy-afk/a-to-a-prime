@@ -6,3 +6,4 @@ qa/**/*.png
 .DS_Store
 tsconfig.tsbuildinfo
 .claude/
+qa/*.html

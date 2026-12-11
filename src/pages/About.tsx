@@ -77,7 +77,8 @@ export default function About() {
         <h2 id="credits">Credits</h2>
         <p>
           Fonts: Source Serif 4, IBM Plex Sans and IBM Plex Mono (SIL Open Font License). Mathematics typeset with
-          KaTeX. Every figure is drawn from the mathematics in the code.
+          KaTeX. Every figure is drawn from the mathematics in the code. The names of the seven border patterns are
+          J. H. Conway's. The ram's-horn curl is an original drawing inspired by the Kazakh “қошқар мүйіз” motif.
         </p>
         <p className={p.empty}>Acknowledgement of AI assistance, if the school requires it: to be written by the student.</p>
       </section>

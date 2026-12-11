@@ -1,21 +1,29 @@
-/* What is a transformation: text on the left, the figure beside it, then a tree across the page. */
+/* What is a transformation: a wide, low figure first, the text in two columns, then a tree. */
 .layout {
-  display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-  gap: var(--s-7);
-  align-items: start;
-}
-
-.text {
-  max-width: 560px;
+  max-width: 1040px;
 }
 
 .figure {
-  margin: 0;
+  margin: 0 0 var(--s-6);
 }
 
 .frame {
-  height: 420px;
+  height: 340px;
+}
+
+/* the text flows in two columns, like a page of a textbook */
+.text {
+  max-width: none;
+  column-count: 2;
+  column-gap: var(--s-7);
+}
+
+.text > p {
+  break-inside: avoid;
+}
+
+.text > aside {
+  break-inside: avoid;
 }
 
 /* the tree: a typographic diagram with hairline connectors */
@@ -23,6 +31,7 @@
   margin: var(--s-8) 0 0;
   padding-top: var(--s-5);
   border-top: var(--hairline);
+  max-width: 1040px;
 }
 
 .treeCaption {
@@ -86,13 +95,12 @@
 }
 
 @media (max-width: 899px) {
-  .layout {
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--s-5);
+  .text {
+    column-count: 1;
   }
 
   .frame {
-    height: 340px;
+    height: 320px;
   }
 
   .tree {
