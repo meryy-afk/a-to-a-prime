@@ -10,9 +10,9 @@ import { WhatIs } from '../sections/WhatIs';
 import { Translation } from '../sections/Translation';
 import { Rotation } from '../sections/Rotation';
 import { Reflection } from '../sections/Reflection';
-// import { Compositions } from '../sections/Compositions';
-// import { Dilation } from '../sections/Dilation';
-// import { Invariants } from '../sections/Invariants';
+import { Compositions } from '../sections/Compositions';
+import { Dilation } from '../sections/Dilation';
+import { Invariants } from '../sections/Invariants';
 import s from './learn.module.css';
 
 const TICKS = [
@@ -46,9 +46,9 @@ export default function Learn({ to, navId }: { to: string | null; navId: number 
       <Translation />
       <Rotation />
       <Reflection />
-      {/* <Compositions /> */}
-      {/* <Dilation /> */}
-      {/* <Invariants /> */}
+      <Compositions />
+      <Dilation />
+      <Invariants />
     </div>
   );
 }

@@ -23,6 +23,7 @@ import { Handle } from '../figure/Handle';
 import { Crosshair } from '../figure/Crosshair';
 import { Protractor } from '../figure/Protractor';
 import { PointLabel } from '../figure/Label';
+import { CenterTag } from '../figure/CenterTag';
 import { HighlightPoint, HighlightSegments } from '../figure/Highlight';
 import { useTimeline } from '../figure/useTimeline';
 import { useClock, usePrinting } from '../figure/useClock';
@@ -139,7 +140,7 @@ export function Rotation() {
                 <Handle at={center} color="ink" name="Center of rotation" onStart={tl.markInstant} onMove={moveCenter}>
                   <Crosshair at={center} highlight={active === 'center'} />
                 </Handle>
-                {!isO(center) && <PointLabel at={center} text="C" dx={-12} dy={14} anchor="end" />}
+                {!isO(center) && <CenterTag at={center} />}
               </Plane>
               <p className={r.readout} aria-hidden="true">
                 <span>{moving ? 'Angle so far' : 'Angle'}</span>
@@ -200,12 +201,8 @@ export function Rotation() {
             <Term id="radii" active={active} setActive={setActive}>
               radii
             </Term>{' '}
-            from the center do not change length, so each point stays on its own circle:{' '}
-            <span className="coord">
-              CA = CA′ {fmt(dist(ABCD[0], center)).startsWith('≈') ? '' : '= '}
-              {fmt(dist(ABCD[0], center))}
-            </span>
-            .
+            from the center do not change length, so each point stays on its own circle: A and A′ are both{' '}
+            <span className="coord">{fmt(dist(ABCD[0], center))}</span> from the center.
           </p>
           <p>
             <strong>Counterclockwise is the positive direction.</strong> A negative angle turns clockwise. So a turn of

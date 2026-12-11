@@ -1,0 +1,287 @@
+/* Composition studio: the steps in a row, then the plane beside the result. */
+.page {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: var(--s-6) var(--s-5) var(--s-8);
+  font-family: var(--font-sans);
+}
+
+.head {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: var(--s-2) var(--s-7);
+  align-items: end;
+}
+
+.title {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: var(--h2, clamp(1.75rem, 3.5vw, 2.5rem));
+}
+
+.lede {
+  margin: 0;
+  font-family: var(--font-serif);
+  color: var(--ink-2);
+}
+
+.presets {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2);
+}
+
+.presetsLabel {
+  font-size: 14px;
+  color: var(--ink-2);
+}
+
+.preset {
+  min-height: 32px;
+  padding: 0 var(--s-3);
+  border: var(--hairline);
+  border-radius: var(--r-control);
+  background: var(--paper);
+  font-size: 14px;
+  transition: background-color var(--dur-ui) var(--ease-ui);
+}
+
+.preset:hover {
+  background: var(--tint);
+}
+
+.preset:active {
+  transform: translateY(1px);
+}
+
+/* the steps: a horizontal sequence */
+.steps {
+  display: flex;
+  gap: var(--s-3);
+  margin: var(--s-6) 0 var(--s-4);
+  padding: 0 0 var(--s-2);
+  list-style: none;
+  overflow-x: auto;
+}
+
+.step {
+  position: relative;
+  flex: 0 0 auto;
+  width: 248px;
+  padding: var(--s-3);
+  border-radius: var(--r-panel);
+  background: var(--paper-2);
+  transition: background-color var(--dur-ui) var(--ease-ui);
+}
+
+/* an arrow from one step to the next */
+.step + .step::before,
+.step + .addItem::before {
+  content: '→';
+  position: absolute;
+  left: calc(-1 * var(--s-3));
+  top: 50%;
+  width: var(--s-3);
+  text-align: center;
+  transform: translateY(-50%);
+  color: var(--ink-2);
+  font-family: var(--font-math-main);
+}
+
+.addItem {
+  position: relative;
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  padding-left: var(--s-2);
+}
+
+.step[data-active='true'] {
+  background: var(--highlight);
+}
+
+.stepHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--s-2);
+}
+
+.stepNo {
+  font-family: var(--font-math);
+  font-style: italic;
+  font-size: 16px;
+}
+
+.remove {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: var(--r-control);
+  background: none;
+  color: var(--ink-2);
+}
+
+.remove:hover {
+  background: var(--tint);
+  color: var(--ink);
+}
+
+.editor {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+}
+
+.ops {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2px;
+  padding: 2px;
+  border-radius: var(--r-control);
+  background: var(--paper);
+}
+
+.op {
+  display: grid;
+  place-items: center;
+  height: 36px;
+  border: none;
+  border-radius: 4px;
+  background: none;
+  color: var(--ink-2);
+  transition: background-color var(--dur-ui) var(--ease-ui);
+}
+
+.op:hover {
+  background: var(--tint);
+}
+
+.op[aria-checked='true'] {
+  background: var(--paper-2);
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--ink);
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s-2);
+}
+
+.fields[data-op='rotate'] > :first-child,
+.fields[data-op='dilate'] > :first-child {
+  grid-column: 1 / -1;
+}
+
+.selectWrap {
+  grid-column: 1 / -1;
+}
+
+.select {
+  width: 100%;
+  height: 36px;
+  padding: 0 var(--s-2);
+  border: 1px solid var(--pencil);
+  border-radius: var(--r-control);
+  background: var(--paper);
+  font-size: 14px;
+}
+
+.stepName {
+  margin: var(--s-2) 0 0;
+  font-size: 13px;
+  color: var(--ink-2);
+}
+
+/* the plane and the result */
+.main {
+  display: grid;
+  grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+  gap: var(--s-6);
+  align-items: start;
+}
+
+.figure {
+  margin: 0;
+}
+
+.frame {
+  height: min(620px, 64vh);
+  min-height: 360px;
+  border: var(--hairline);
+  border-radius: var(--r-panel);
+  overflow: hidden;
+}
+
+.side {
+  position: sticky;
+  top: calc(var(--topbar-h) + var(--s-5));
+}
+
+.sideTitle {
+  margin: 0 0 var(--s-2);
+  font-size: 18px;
+}
+
+.verdict {
+  margin: 0 0 var(--s-3);
+  padding: var(--s-3) var(--s-4);
+  border-radius: var(--r-panel);
+  background: var(--highlight);
+  font-size: 18px;
+  line-height: 1.45;
+}
+
+.note {
+  margin: 0 0 var(--s-4);
+  font-size: 14px;
+  color: var(--ink-2);
+}
+
+.chain {
+  border-collapse: collapse;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.chain td {
+  padding: var(--s-1) var(--s-3) var(--s-1) 0;
+  border-bottom: 1px solid var(--grid-minor);
+  white-space: nowrap;
+}
+
+.cPre {
+  color: var(--pre);
+}
+
+.cMid {
+  color: var(--mid);
+}
+
+.cImg {
+  color: var(--img);
+}
+
+@media (max-width: 899px) {
+  .page {
+    padding: var(--s-5) var(--s-4) var(--s-8);
+  }
+
+  .head,
+  .main {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .side {
+    position: static;
+  }
+
+  .frame {
+    height: 360px;
+  }
+}

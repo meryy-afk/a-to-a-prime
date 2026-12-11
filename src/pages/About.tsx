@@ -5,12 +5,12 @@
 import p from './Page.module.css';
 
 const REQUIREMENTS = [
-  { id: 'R1', need: 'A visual site that explains topic 2.1 or 2.2', where: 'Learn (chapters arrive in the next milestones)', href: '#/' },
-  { id: 'R2', need: 'Animations of moving, rotating or resizing shapes', where: 'The Lab: every transformation is animated', href: '#/lab' },
+  { id: 'R1', need: 'A visual site that explains topic 2.1 or 2.2', where: 'Learn: the chapters on 2.1 and 2.2', href: '#/?to=what-is' },
+  { id: 'R2', need: 'Animations of moving, rotating or resizing shapes', where: 'A moving figure in every chapter, and the Lab', href: '#/?to=rotation' },
   { id: 'R3', need: 'The user chooses the transformation', where: 'Lab: Translate, Rotate, Reflect or Dilate', href: '#/lab?op=translate' },
   { id: 'R4', need: 'The user chooses the scale factor, angle, vector and line of reflection', where: 'Lab: the parameter panel', href: '#/lab?op=dilate&k=2' },
   { id: 'R5', need: 'All moves are animated', where: 'Lab: play, pause, step and the time scrubber', href: '#/lab?op=rotate&angle=90' },
-  { id: 'R6', need: 'An explanation in English with correct vocabulary', where: 'The site text, and "How I built it" below', href: '#how-i-built-it' },
+  { id: 'R6', need: 'An explanation in English with correct vocabulary', where: 'The site text, and "How I built it" below', href: '#/about?to=how-i-built-it' },
 ];
 
 const TEMPLATE = [

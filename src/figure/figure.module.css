@@ -230,6 +230,10 @@
   fill: var(--ink);
 }
 
+.labelMid {
+  fill: var(--mid);
+}
+
 .labelCoord {
   font-family: var(--font-mono);
   font-style: normal;
@@ -350,6 +354,18 @@
   font-family: var(--font-sans);
   font-size: 13px;
   fill: var(--ink-2);
+  paint-order: stroke;
+  stroke: var(--paper);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
+.centerTag {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  fill: var(--ink);
   paint-order: stroke;
   stroke: var(--paper);
   stroke-width: 4px;

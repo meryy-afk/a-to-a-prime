@@ -48,3 +48,13 @@ Choices made where the brief was open or ambiguous, with the reason.
 27. **Chirality is shown with hands only**, not with limonene: the brief allows the molecule only if it is drawn exactly right, and a hand outline teaches the same idea without that risk. The hands are drawn from the back, so the left hand (thumb on the right) is on the left.
 28. **The 90° proof uses a scrubber and Play, not scrolling.** Scroll-linked animation is optional in the brief; a scrubber is always usable and also works with reduced motion.
 29. **Linked words are marked with a highlighter stroke** under the lower part of the word; hovering or focusing the word highlights its object in the figure.
+
+## Compositions and dilation (Milestone 3)
+
+30. **A moved center is named by its coordinates**, not by the letter C, wherever the figure already has a vertex called C (rotation, dilation, Composition studio). At the origin it is still O.
+31. **The intermediate image of a composition is purple and dashed** (`--mid`), as the brief reserves that color for compositions only.
+32. **The chapter on compositions animates each reflection as a fold.** The two halves of the scrubber are the two reflections.
+33. **In the dilation chapter the view follows the figure.** With k from −3 to 3 the image can be far away, so the camera glides (for 0.3 s, instantly with reduced motion) to keep preimage, image and center in view. The camera is not a mathematical object, so its easing does not affect the honest paths.
+34. **The dilation row of "What stays the same" uses k = −1.5**, so the same demonstration also shows that a negative k keeps orientation.
+35. **Footprints have toes**, with the big toe on the inner side, so left and right prints are visibly mirror images.
+36. **"Changed" in tables is shown with bold text and a cross icon, not with red**, because red already means "image".

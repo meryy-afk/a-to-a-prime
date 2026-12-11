@@ -1,0 +1,132 @@
+/* Compositions: two figures side by side, then a full-width strip of footprints. */
+.pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s-7);
+  margin-top: var(--s-6);
+}
+
+.card {
+  margin: 0;
+}
+
+.frame {
+  height: 400px;
+}
+
+.verdict {
+  margin: var(--s-3) 0 var(--s-2);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.engine {
+  display: block;
+  margin-top: var(--s-1);
+  font-size: 14px;
+  color: var(--ink-2);
+}
+
+.text {
+  margin: var(--s-2) 0 0;
+  font-size: 0.95em;
+}
+
+.reveal {
+  min-height: 36px;
+  padding: 0 var(--s-3);
+  border: var(--hairline);
+  border-radius: var(--r-control);
+  background: var(--paper);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  transition: background-color var(--dur-ui) var(--ease-ui);
+}
+
+.reveal:hover {
+  background: var(--tint);
+}
+
+.reveal[aria-pressed='true'] {
+  background: var(--highlight);
+}
+
+.reveal:active {
+  transform: translateY(1px);
+}
+
+/* Example 7, point by point */
+.points {
+  border-collapse: collapse;
+  margin: var(--s-3) 0;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.points td {
+  padding: 2px var(--s-2) 2px 0;
+  white-space: nowrap;
+}
+
+.pre {
+  color: var(--pre);
+}
+
+.mid {
+  color: var(--mid);
+}
+
+.img {
+  color: var(--img);
+}
+
+/* footprints: a strip across the page */
+.strip {
+  margin-top: var(--s-9);
+  padding: var(--s-7) 0;
+  background: var(--paper-2);
+}
+
+.stripInner {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: var(--s-7);
+  align-items: center;
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding: 0 var(--s-5) 0 var(--s-7);
+}
+
+.stripText h3 {
+  margin-top: 0;
+}
+
+.stripFigure {
+  margin: 0;
+}
+
+.stripFrame {
+  height: 240px;
+}
+
+@media (max-width: 899px) {
+  .pair,
+  .stripInner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s-6);
+  }
+
+  .stripInner {
+    padding: 0 var(--s-4);
+  }
+
+  .frame {
+    height: 340px;
+  }
+
+  .stripFrame {
+    height: 200px;
+  }
+}

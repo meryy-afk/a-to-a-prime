@@ -8,6 +8,7 @@ import s from './App.module.css';
 const Learn = lazy(() => import('./pages/Learn'));
 const Placeholder = lazy(() => import('./pages/Placeholder'));
 const About = lazy(() => import('./pages/About'));
+const Compose = lazy(() => import('./pages/Compose'));
 
 const NAV = [
   { path: '/', label: 'Learn' },
@@ -38,6 +39,10 @@ export default function App() {
   const [menu, setMenu] = useState(false);
 
   useEffect(() => setMenu(false), [route.path]);
+  // A new page starts at the top (Learn scrolls to its own chapters).
+  useEffect(() => {
+    if (route.path !== '/') window.scrollTo(0, 0);
+  }, [route.path]);
   useEffect(() => {
     const title = NAV.find((n) => n.path === route.path)?.label;
     document.title = route.path === '/' || !title ? 'A → A′ · Transformations on the coordinate plane' : `${title} · A → A′`;
@@ -61,6 +66,9 @@ export default function App() {
       break;
     case '/about':
       page = <About />;
+      break;
+    case '/compose':
+      page = <Compose key={route.id} query={route.query} />;
       break;
     default: {
       const item = NAV.find((n) => n.path === route.path);

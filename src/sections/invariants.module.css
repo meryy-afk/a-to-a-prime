@@ -1,0 +1,108 @@
+/* What stays the same: the table across the page, then the figure beside the measurements. */
+.tableWrap {
+  overflow-x: auto;
+  margin: var(--s-6) 0;
+}
+
+.table {
+  width: 100%;
+  min-width: 760px;
+  border-collapse: collapse;
+  font-family: var(--font-sans);
+  font-size: 15px;
+}
+
+.table th,
+.table td {
+  text-align: left;
+  vertical-align: top;
+  padding: var(--s-2) var(--s-3) var(--s-2) 0;
+  border-bottom: var(--hairline);
+}
+
+.table thead th {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink-2);
+}
+
+.table td[data-changed='true'] {
+  font-weight: 600;
+}
+
+.table tr[data-on='true'] th,
+.table tr[data-on='true'] td {
+  background: var(--highlight);
+}
+
+.pick {
+  min-height: 36px;
+  padding: 0 var(--s-3);
+  border: var(--hairline);
+  border-radius: var(--r-control);
+  background: var(--paper);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 500;
+  text-align: left;
+  white-space: nowrap;
+  transition: background-color var(--dur-ui) var(--ease-ui);
+}
+
+.pick:hover {
+  background: var(--tint);
+}
+
+.pick[aria-pressed='true'] {
+  border-color: var(--ink);
+}
+
+.pick:active {
+  transform: translateY(1px);
+}
+
+.lab {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: var(--s-7);
+  align-items: start;
+}
+
+.figure {
+  margin: 0;
+}
+
+.frame {
+  height: 420px;
+}
+
+.measures h3 {
+  margin-top: 0;
+}
+
+.detail {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.note {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  color: var(--ink-2);
+}
+
+.closing {
+  margin-top: var(--s-7);
+}
+
+@media (max-width: 899px) {
+  .lab {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s-5);
+  }
+
+  .frame {
+    height: 340px;
+  }
+}

@@ -51,7 +51,7 @@ export const placeLabels = (screen: Vec[], offset: number, avoid: PlacedLabel[] 
 interface LabelsProps {
   pts: Vec[];
   names: string[];
-  variant: 'pre' | 'img' | 'ink';
+  variant: 'pre' | 'img' | 'ink' | 'mid';
   positions?: PlacedLabel[];
   coords?: string[];
   highlight?: number | null;
@@ -68,7 +68,7 @@ export function VertexLabels({ pts, names, variant, positions, coords, highlight
   const screen = pts.map(toScreen);
   const pos = positions ?? placeLabels(screen, 15 * labelScale);
   const fs = 17 * labelScale;
-  const cls = `${f.label} ${variant === 'pre' ? f.labelPre : variant === 'img' ? f.labelImg : f.labelInk}`;
+  const cls = `${f.label} ${variant === 'pre' ? f.labelPre : variant === 'img' ? f.labelImg : variant === 'mid' ? f.labelMid : f.labelInk}`;
   return (
     <g aria-hidden="true">
       {pos.map((q, i) => {

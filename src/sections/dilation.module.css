@@ -1,0 +1,204 @@
+/* Dilation: the text on the left, the figure stays in view on the right. */
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: var(--s-7);
+  align-items: start;
+}
+
+.textCol {
+  max-width: 560px;
+}
+
+.textCol > p {
+  margin: 0 0 var(--s-4);
+}
+
+.sentence {
+  font-size: 1.15em;
+  line-height: 1.7;
+}
+
+.figureCol {
+  position: sticky;
+  top: calc(var(--topbar-h) + var(--s-5));
+}
+
+.figure {
+  margin: 0;
+}
+
+.frame {
+  height: min(520px, calc(100vh - var(--topbar-h) - 260px));
+  min-height: 360px;
+}
+
+.readout {
+  position: absolute;
+  top: var(--s-3);
+  left: var(--s-3);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: var(--s-2) var(--s-3);
+  border-radius: var(--r-control);
+  background: var(--paper);
+  border: var(--hairline);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  color: var(--ink-2);
+  pointer-events: none;
+}
+
+.kControl {
+  margin-top: var(--s-5);
+  font-family: var(--font-sans);
+}
+
+/* zones under the k slider: −3 to −1, −1 to 1, 1 to 3 */
+.zones {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: var(--s-5);
+  font-size: 12px;
+  color: var(--ink-2);
+  text-align: center;
+}
+
+.zones span {
+  padding-top: var(--s-1);
+  border-top: 1.5px solid var(--grid-major);
+}
+
+.zones span + span {
+  border-left: 1.5px solid var(--grid-major);
+}
+
+.zoneNote {
+  margin: var(--s-2) 0 0;
+  font-size: 14px;
+  color: var(--ink-2);
+}
+
+.zoneNote strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.types {
+  margin: 0 0 var(--s-4);
+  padding: 0;
+  list-style: none;
+}
+
+.types li {
+  padding: var(--s-1) var(--s-2);
+  margin-left: calc(-1 * var(--s-2));
+  border-radius: 4px;
+  transition: background-color var(--dur-ui) var(--ease-ui);
+}
+
+.types li[data-on='true'] {
+  background: var(--highlight);
+}
+
+/* the checklist lights up while the figure moves */
+.checks li {
+  border-radius: 4px;
+  padding-left: var(--s-2);
+  margin-left: calc(-1 * var(--s-2));
+  transition: background-color var(--dur-ui) var(--ease-ui);
+}
+
+.checks[data-moving='true'] li {
+  background: var(--highlight);
+}
+
+/* negative k: text, then two small figures side by side */
+.half {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: var(--s-7);
+  align-items: start;
+  margin-top: var(--s-9);
+  padding-top: var(--s-6);
+  border-top: var(--hairline);
+}
+
+.halfText h3 {
+  margin-top: 0;
+}
+
+.halfFigure {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s-4);
+  margin: 0;
+}
+
+.smallFrame {
+  height: 260px;
+}
+
+.smallTitle {
+  margin: var(--s-2) 0 0;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  color: var(--ink-2);
+}
+
+.small {
+  font-size: 0.95em;
+  color: var(--ink-2);
+}
+
+/* area: the figure on the left, the reasoning on the right */
+.area {
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+  gap: var(--s-7);
+  align-items: center;
+  margin-top: var(--s-9);
+}
+
+.areaFigure {
+  margin: 0;
+}
+
+.areaFrame {
+  height: 380px;
+}
+
+.areaText h3 {
+  margin-top: 0;
+}
+
+.real {
+  margin-top: var(--s-8);
+}
+
+@media (max-width: 899px) {
+  .layout,
+  .half,
+  .area {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s-5);
+  }
+
+  .figureCol {
+    position: static;
+  }
+
+  .frame {
+    height: 380px;
+  }
+
+  .halfFigure {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .areaFrame {
+    height: 320px;
+  }
+}
