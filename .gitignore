@@ -1,0 +1,8 @@
+node_modules
+dist
+qa/*.png
+qa/**/*.png
+*.log
+.DS_Store
+tsconfig.tsbuildinfo
+.claude/

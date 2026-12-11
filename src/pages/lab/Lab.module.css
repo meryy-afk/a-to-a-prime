@@ -1,0 +1,476 @@
+/* The Lab: plane about 70% on the left, controls about 30% on the right. */
+
+.lab {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(340px, 30vw, 440px);
+  height: calc(100svh - var(--topbar-h));
+  font-family: var(--font-sans);
+}
+
+:global(:root[data-present='true']) .lab {
+  height: 100svh;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+:global(:root[data-present='true']) .controls {
+  display: none;
+}
+
+.stage {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  min-width: 0;
+  min-height: 0;
+  border-right: var(--hairline);
+}
+
+.planeArea {
+  position: relative;
+  min-height: 0;
+}
+
+/* live readout, top left of the plane */
+.readout {
+  position: absolute;
+  top: var(--s-3);
+  left: var(--s-3);
+  display: grid;
+  gap: 2px;
+  padding: var(--s-2) var(--s-3);
+  border: var(--hairline);
+  border-radius: var(--r-panel);
+  background: var(--paper);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.4;
+  pointer-events: none;
+}
+
+.readoutName {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  color: var(--ink-2);
+}
+
+.readout .m {
+  font-family: var(--font-math);
+  font-style: italic;
+  font-size: 15px;
+}
+
+.planeTools {
+  position: absolute;
+  top: var(--s-3);
+  right: var(--s-3);
+  display: flex;
+  gap: var(--s-1);
+  padding: var(--s-1);
+  border: var(--hairline);
+  border-radius: var(--r-panel);
+  background: var(--paper);
+}
+
+.drawHint {
+  position: absolute;
+  left: 50%;
+  bottom: var(--s-4);
+  transform: translateX(-50%);
+  max-width: calc(100% - 32px);
+  padding: var(--s-2) var(--s-3);
+  border-radius: var(--r-control);
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 13px;
+  text-align: center;
+  pointer-events: none;
+}
+
+/* transport bar under the plane */
+.transport {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  padding: var(--s-2) var(--s-4);
+  border-top: var(--hairline);
+  background: var(--paper);
+}
+
+.scrubber {
+  flex: 1;
+  min-width: 120px;
+  padding: 0 var(--s-2);
+}
+
+.tValue {
+  min-width: 64px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+
+.speed {
+  width: 132px;
+}
+
+/* the control column */
+.controls {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: var(--s-5) var(--s-5) var(--s-7);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-5);
+}
+
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+}
+
+.groupHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s-2);
+  margin: 0;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink-2);
+}
+
+.params {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2);
+}
+
+.two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--s-2) var(--s-3);
+}
+
+.sentence {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 16px;
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+.hint {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--ink-2);
+}
+
+.badge {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+}
+
+/* rule panel */
+.ruleGeneral {
+  padding: var(--s-3) 0 var(--s-2);
+  overflow-x: auto;
+  font-size: 17px;
+}
+
+.ruleGeneral[data-active='true'] :global(.katex-html) {
+  background: var(--highlight);
+  border-radius: 2px;
+}
+
+.ruleRows {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 15px;
+}
+
+/* Long substitutions wrap after an arrow or an equals sign (KaTeX allows breaks there);
+   the hanging indent shows where a wrapped row continues. */
+.ruleRows li {
+  padding: 2px var(--s-1) 2px calc(var(--s-1) + 1.25em);
+  text-indent: -1.25em;
+  margin: 0 calc(-1 * var(--s-1));
+  border-radius: 4px;
+  white-space: normal;
+}
+
+.ruleRows li[data-hot='true'],
+.table tr[data-hot='true'] td {
+  background: var(--highlight);
+}
+
+/* coordinate table, like the textbook's tables */
+.tableWrap {
+  overflow-x: auto;
+  max-width: 100%;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.table th {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 12px;
+  color: var(--ink-2);
+  text-align: left;
+  padding: var(--s-1) var(--s-2) var(--s-1) 0;
+  border-bottom: var(--hairline);
+}
+
+.table td {
+  padding: var(--s-1) var(--s-2) var(--s-1) 0;
+  border-bottom: 1px solid var(--grid-minor);
+  white-space: nowrap;
+}
+
+.table .v {
+  font-family: var(--font-math);
+  font-style: italic;
+  font-size: 15px;
+}
+
+.colPre {
+  color: var(--pre);
+}
+
+.colImg {
+  color: var(--img);
+}
+
+.colNow {
+  color: var(--ink-2);
+}
+
+/* invariants */
+.inv {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--s-2) var(--s-3);
+  margin: 0;
+  font-size: 14px;
+}
+
+.inv dt {
+  color: var(--ink-2);
+}
+
+.inv dd {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.mark {
+  display: inline-flex;
+  vertical-align: -4px;
+  margin-right: var(--s-1);
+}
+
+.kept {
+  color: var(--ink);
+}
+
+.changed {
+  color: var(--img);
+}
+
+/* shortcut overlay */
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  padding: var(--s-4);
+  background: rgba(22, 24, 29, 0.32);
+}
+
+.dialog {
+  width: min(440px, 100%);
+  max-height: 90svh;
+  overflow: auto;
+  padding: var(--s-5);
+  border-radius: var(--r-panel);
+  border: var(--hairline);
+  background: var(--paper);
+}
+
+.dialog h2 {
+  font-size: 1.25rem;
+  margin-bottom: var(--s-4);
+}
+
+.keys {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--s-2) var(--s-4);
+  margin: 0 0 var(--s-5);
+  font-size: 14px;
+}
+
+.keys dt {
+  font-family: var(--font-mono);
+  font-size: 13px;
+}
+
+.keys dd {
+  margin: 0;
+  color: var(--ink-2);
+}
+
+kbd {
+  display: inline-block;
+  min-width: 24px;
+  padding: 1px var(--s-1);
+  border: 1px solid var(--grid-major);
+  border-bottom-width: 2px;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  text-align: center;
+}
+
+.presentExit {
+  display: none;
+}
+
+:global(:root[data-present='true']) .presentExit {
+  display: inline-flex;
+}
+
+.sheetToggle {
+  display: none;
+}
+
+/* ---------- phones and small tablets: plane on top, controls below ---------- */
+@media (max-width: 899px) {
+  .lab {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+
+  .stage {
+    grid-template-rows: minmax(0, 1fr) auto;
+    height: 56svh;
+    border-right: 0;
+    border-bottom: var(--hairline);
+  }
+
+  .lab[data-sheet='closed'] .stage {
+    height: calc(100svh - var(--topbar-h) - 52px);
+  }
+
+  .lab[data-sheet='closed'] .controlsBody {
+    display: none;
+  }
+
+  .controls {
+    padding: var(--s-2) var(--s-4) var(--s-7);
+    gap: var(--s-4);
+  }
+
+  .sheetToggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .lab[data-sheet='closed'] .sheetToggle svg {
+    transform: rotate(180deg);
+  }
+
+  .transport {
+    flex-wrap: wrap;
+    padding: var(--s-1) var(--s-3);
+    gap: var(--s-1);
+  }
+
+  .scrubber {
+    order: 10;
+    flex-basis: 100%;
+    padding: 0 var(--s-2);
+  }
+
+  .speed {
+    width: 120px;
+    margin-left: auto;
+  }
+
+  .readout {
+    top: var(--s-2);
+    left: var(--s-2);
+    font-size: 12px;
+    padding: var(--s-1) var(--s-2);
+  }
+
+  .planeTools {
+    top: var(--s-2);
+    right: var(--s-2);
+  }
+}
+
+.controlsBody {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-5);
+}
+
+/* wrapping pickers */
+.controls :global(.shape-grid) {
+  grid-auto-flow: row;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.controls :global(.line-grid) {
+  grid-auto-flow: row;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.controls :global(.line-grid) button {
+  padding: 0 var(--s-1);
+  font-size: 12.5px;
+}

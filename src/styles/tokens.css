@@ -1,0 +1,128 @@
+/*
+ * tokens.css: every color, space, radius and font on the site.
+ * Every color has a meaning (brief, section 9.2):
+ *   blue pen = preimage, red pen = image, pencil = construction lines,
+ *   highlighter = linked words and objects, purple = intermediate image (compositions only).
+ * scripts/contrast-check.ts reads this file and checks the contrast of both themes.
+ */
+
+:root {
+  color-scheme: light;
+
+  /* paper and ink */
+  --paper: #f7f5f0;
+  --paper-2: #efece5;
+  --ink: #16181d;
+  --ink-2: #4a4f57;
+
+  /* graph paper */
+  --grid-minor: #e2ded5;
+  --grid-major: #cbc6bb;
+
+  /* pens */
+  --pre: #1f4fb4;
+  --pre-fill: rgba(31, 79, 180, 0.12);
+  --img: #c8321e;
+  --img-fill: rgba(200, 50, 30, 0.12);
+  --img-back: rgba(200, 50, 30, 0.3);
+  --mid: #6b3fa0;
+  --mid-fill: rgba(107, 63, 160, 0.1);
+  --pencil: #6f6a60;
+  --highlight: rgba(245, 217, 10, 0.38);
+  --focus: #1f4fb4;
+
+  /* interface tints (ink at low strength, never a new hue) */
+  --tint: rgba(22, 24, 29, 0.06);
+  --tint-2: rgba(22, 24, 29, 0.1);
+  --disabled: rgba(22, 24, 29, 0.4);
+  --selection: rgba(200, 50, 30, 0.2);
+  --handle-shadow: 0 1px 2px rgba(22, 24, 29, 0.35);
+
+  /* spacing: a 4px base, only these values */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --s-7: 48px;
+  --s-8: 64px;
+  --s-9: 96px;
+  --s-10: 128px;
+
+  /* shape */
+  --r-control: 6px;
+  --r-panel: 10px;
+  --hairline: 1px solid var(--grid-major);
+
+  /* type */
+  --font-serif: 'Source Serif 4 Variable', 'Source Serif 4', Georgia, 'Times New Roman', serif;
+  --font-sans: 'IBM Plex Sans', 'Segoe UI', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, Consolas, monospace;
+  --font-math: KaTeX_Math, 'Times New Roman', serif;
+  --font-math-main: KaTeX_Main, 'Times New Roman', serif;
+
+  /* motion for interface parts (mathematical motion lives in src/math/interpolate.ts) */
+  --ease-ui: cubic-bezier(0.2, 0, 0, 1);
+  --dur-ui: 180ms;
+  --dur-icon: 220ms;
+
+  /* layout */
+  --topbar-h: 56px;
+  --measure: 68ch;
+  --content-max: 1200px;
+}
+
+/* Dark theme ("board"), chosen by the toggle. */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --paper: #14181a;
+  --paper-2: #1c2124;
+  --ink: #eceae4;
+  --ink-2: #b5b8b4;
+  --grid-minor: #232a2d;
+  --grid-major: #323b3f;
+  --pre: #82a9ff;
+  --pre-fill: rgba(130, 169, 255, 0.16);
+  --img: #ff7b63;
+  --img-fill: rgba(255, 123, 99, 0.16);
+  --img-back: rgba(255, 123, 99, 0.32);
+  --mid: #c3a2f2;
+  --mid-fill: rgba(195, 162, 242, 0.12);
+  --pencil: #9ea6a2;
+  --highlight: rgba(245, 217, 10, 0.28);
+  --focus: #82a9ff;
+  --tint: rgba(236, 234, 228, 0.07);
+  --tint-2: rgba(236, 234, 228, 0.12);
+  --disabled: rgba(236, 234, 228, 0.4);
+  --selection: rgba(255, 123, 99, 0.25);
+  --handle-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+}
+
+/* Dark theme from the system setting, unless the reader picked light. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    color-scheme: dark;
+    --paper: #14181a;
+    --paper-2: #1c2124;
+    --ink: #eceae4;
+    --ink-2: #b5b8b4;
+    --grid-minor: #232a2d;
+    --grid-major: #323b3f;
+    --pre: #82a9ff;
+    --pre-fill: rgba(130, 169, 255, 0.16);
+    --img: #ff7b63;
+    --img-fill: rgba(255, 123, 99, 0.16);
+    --img-back: rgba(255, 123, 99, 0.32);
+    --mid: #c3a2f2;
+    --mid-fill: rgba(195, 162, 242, 0.12);
+    --pencil: #9ea6a2;
+    --highlight: rgba(245, 217, 10, 0.28);
+    --focus: #82a9ff;
+    --tint: rgba(236, 234, 228, 0.07);
+    --tint-2: rgba(236, 234, 228, 0.12);
+    --disabled: rgba(236, 234, 228, 0.4);
+    --selection: rgba(255, 123, 99, 0.25);
+    --handle-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+  }
+}

@@ -1,0 +1,146 @@
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  height: var(--topbar-h);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-4);
+  padding: 0 var(--s-5);
+  background: var(--paper);
+  border-bottom: var(--hairline);
+  font-family: var(--font-sans);
+}
+
+:global(:root[data-present='true']) .topbar {
+  display: none;
+}
+
+.wordmark {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.3em;
+  font-family: var(--font-math);
+  font-style: italic;
+  font-size: 22px;
+  line-height: 1;
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.wordmark .prime {
+  font-family: var(--font-serif);
+  font-style: normal;
+}
+
+.wordmark .arrow {
+  font-family: var(--font-math-main);
+  font-style: normal;
+  color: var(--ink-2);
+}
+
+.wordmark .imgLetter {
+  color: var(--img);
+}
+
+.wordmark .preLetter {
+  color: var(--pre);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: var(--s-1);
+}
+
+.links {
+  display: flex;
+  align-items: center;
+  gap: var(--s-1);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  height: 44px;
+  padding: 0 var(--s-2);
+  color: var(--ink-2);
+  font-size: 14px;
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+  transition: color var(--dur-ui) var(--ease-ui);
+}
+
+.link:hover {
+  color: var(--ink);
+}
+
+.link[aria-current='page'] {
+  color: var(--ink);
+  border-bottom-color: var(--img);
+}
+
+.menuButton {
+  display: none;
+}
+
+@media (max-width: 899px) {
+  .topbar {
+    padding: 0 var(--s-4);
+  }
+
+  .links {
+    display: none;
+  }
+
+  .menuButton {
+    display: inline-flex;
+  }
+}
+
+/* Mobile sheet menu */
+.sheet {
+  position: fixed;
+  inset: var(--topbar-h) 0 auto 0;
+  z-index: 40;
+  padding: var(--s-2) var(--s-4) var(--s-5);
+  background: var(--paper);
+  border-bottom: var(--hairline);
+}
+
+.sheet ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.sheet a {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  font-family: var(--font-sans);
+  font-size: 17px;
+  color: var(--ink);
+  text-decoration: none;
+  border-bottom: var(--hairline);
+}
+
+.sheet a[aria-current='page'] {
+  text-decoration: underline;
+  text-decoration-color: var(--img);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+
+.main {
+  min-height: calc(100svh - var(--topbar-h));
+}
+
+:global(:root[data-present='true']) .main {
+  min-height: 100svh;
+}

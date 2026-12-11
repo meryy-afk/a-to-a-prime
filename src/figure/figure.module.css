@@ -1,0 +1,315 @@
+/* Styles for figures (brief, section 9.6). Strokes are in screen pixels. */
+
+.planeWrap {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  touch-action: none;
+}
+
+/* The SVG is taken out of the layout flow, so its pixel size never pushes its container wider. */
+.plane {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  user-select: none;
+  -webkit-user-select: none;
+  overflow: hidden;
+}
+
+.bg {
+  fill: transparent;
+}
+
+.bgPannable {
+  fill: transparent;
+  cursor: grab;
+}
+
+.bgPannable:active {
+  cursor: grabbing;
+}
+
+/* graph paper */
+.gridMinor {
+  stroke: var(--grid-minor);
+  stroke-width: 1;
+  fill: none;
+  shape-rendering: crispEdges;
+  pointer-events: none;
+}
+
+.gridMajor {
+  stroke: var(--grid-major);
+  stroke-width: 1;
+  fill: none;
+  shape-rendering: crispEdges;
+  pointer-events: none;
+}
+
+.axis {
+  stroke: var(--ink);
+  stroke-width: 1.5;
+  fill: none;
+  pointer-events: none;
+}
+
+.axisHead {
+  fill: var(--ink);
+  pointer-events: none;
+}
+
+.tick {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  fill: var(--ink-2);
+  pointer-events: none;
+}
+
+.mathLabel {
+  font-family: var(--font-math);
+  font-style: italic;
+  fill: var(--ink);
+  pointer-events: none;
+}
+
+/* primes: Source Serif has a prime of normal size (KaTeX_Main's is the large superscript form) */
+.mathMain {
+  font-family: var(--font-serif);
+  font-style: normal;
+}
+
+/* pens */
+.pre {
+  stroke: var(--pre);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  fill: var(--pre-fill);
+}
+
+.img {
+  stroke: var(--img);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  fill: var(--img-fill);
+}
+
+.mid {
+  stroke: var(--mid);
+  stroke-width: 2;
+  stroke-dasharray: 6 4;
+  stroke-linejoin: round;
+  fill: var(--mid-fill);
+}
+
+.ghost {
+  stroke: var(--img);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+  fill: none;
+  pointer-events: none;
+}
+
+.preGhost {
+  stroke: var(--pre);
+  stroke-width: 1.5;
+  stroke-dasharray: 3 3;
+  fill: none;
+  pointer-events: none;
+}
+
+.dotPre {
+  fill: var(--pre);
+}
+
+.dotImg {
+  fill: var(--img);
+  pointer-events: none;
+}
+
+/* pencil: construction lines */
+.pencil {
+  stroke: var(--pencil);
+  stroke-width: 1.25;
+  stroke-dasharray: 4 3;
+  fill: none;
+  pointer-events: none;
+}
+
+.pencilSolid {
+  stroke: var(--pencil);
+  stroke-width: 1.25;
+  fill: none;
+  pointer-events: none;
+}
+
+.pencilFill {
+  fill: var(--pencil);
+  pointer-events: none;
+}
+
+.mapping {
+  stroke: var(--pencil);
+  stroke-width: 1;
+  opacity: 0.7;
+  fill: none;
+  pointer-events: none;
+}
+
+.pencilText {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  fill: var(--pencil);
+  pointer-events: none;
+}
+
+/* ink objects: mirror line, vector, center */
+.inkLine {
+  stroke: var(--ink);
+  stroke-width: 2;
+  fill: none;
+  stroke-linecap: round;
+  pointer-events: none;
+}
+
+.inkThin {
+  stroke: var(--ink);
+  stroke-width: 1.25;
+  fill: none;
+  pointer-events: none;
+}
+
+.inkFill {
+  fill: var(--ink);
+  pointer-events: none;
+}
+
+.lineHit {
+  stroke: transparent;
+  stroke-width: 28;
+  fill: none;
+  cursor: grab;
+}
+
+.lineHit:active {
+  cursor: grabbing;
+}
+
+.lineHit:focus-visible {
+  outline: none;
+  stroke: var(--highlight);
+}
+
+/* labels: a paper-colored halo keeps letters readable on top of lines */
+.label {
+  font-family: var(--font-math);
+  font-style: italic;
+  paint-order: stroke;
+  stroke: var(--paper);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
+.labelPre {
+  fill: var(--pre);
+}
+
+.labelImg {
+  fill: var(--img);
+}
+
+.labelInk {
+  fill: var(--ink);
+}
+
+.labelCoord {
+  font-family: var(--font-mono);
+  font-style: normal;
+  font-variant-numeric: tabular-nums;
+  fill: var(--ink-2);
+}
+
+/* handles: 10px dot, 44px hit area, a ring that grows on hover */
+.handle {
+  cursor: grab;
+  outline: none;
+}
+
+.handle:active,
+.handle[data-dragging='true'] {
+  cursor: grabbing;
+}
+
+.handleHit {
+  fill: transparent;
+}
+
+.handleRing {
+  fill: none;
+  stroke-width: 1.5;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(0.67);
+  transition: transform var(--dur-ui) var(--ease-ui), opacity var(--dur-ui) var(--ease-ui);
+}
+
+.handle:hover .handleRing,
+.handle:focus-visible .handleRing,
+.handle[data-dragging='true'] .handleRing {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.handle:focus-visible .handleFocus {
+  stroke: var(--focus);
+  stroke-width: 2;
+  fill: none;
+}
+
+.handleFocus {
+  fill: none;
+  stroke: none;
+}
+
+.handleDot {
+  stroke-width: 2;
+}
+
+.handle[data-dragging='true'] .handleVisual {
+  filter: drop-shadow(var(--handle-drop, 0 1px 1px rgba(0, 0, 0, 0.35)));
+}
+
+.highlightHalo {
+  fill: var(--highlight);
+  stroke: none;
+  pointer-events: none;
+}
+
+.highlightStroke {
+  stroke: var(--highlight);
+  stroke-width: 12;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+  pointer-events: none;
+}
+
+.tooltipBox {
+  fill: var(--ink);
+}
+
+.tooltipText {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  fill: var(--paper);
+}
