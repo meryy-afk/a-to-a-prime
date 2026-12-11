@@ -7,3 +7,4 @@ qa/**/*.png
 tsconfig.tsbuildinfo
 .claude/
 qa/*.html
+qa/*.pdf

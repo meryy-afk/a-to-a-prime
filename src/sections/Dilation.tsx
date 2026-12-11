@@ -147,7 +147,7 @@ export function Dilation() {
                 <Polygon pts={img} variant="img" dots />
                 <OrientationArrow pts={ABC} T={tl.T} color="img" />
                 <PairLabels pre={ABC} img={img} />
-                <Handle at={center} color="ink" name="Center of dilation" onStart={tl.markInstant} onMove={(p) => { tl.markInstant(); setCenter(p); }}>
+                <Handle at={center} color="ink" name="Center of dilation" onStart={tl.markInstant} onMove={(p) => { tl.markInstant(); setCenter(p); }} onHover={(on) => setActive(on ? 'center' : null)}>
                   <Crosshair at={center} highlight={active === 'center'} />
                 </Handle>
                 {!isO(center) && <CenterTag at={center} />}

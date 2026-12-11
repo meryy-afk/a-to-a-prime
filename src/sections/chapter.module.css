@@ -343,4 +343,5 @@
   .snTitle { display: block; }
   .snBody { display: block; padding: 0; }
   .chapter { margin-top: var(--s-7); }
+  .mistake, .sense, .rule { break-inside: avoid; }
 }

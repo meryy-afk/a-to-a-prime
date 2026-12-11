@@ -138,6 +138,8 @@
 }
 
 @media print {
+  .hero { grid-template-columns: minmax(0, 1fr); padding-top: 0; gap: var(--s-4); }
+  .text, .figure { grid-column: 1; }
+  .text { padding-top: 0; }
   .controls { display: none; }
-  .frame { height: 360px; }
 }

@@ -25,6 +25,7 @@ import { Handle } from '../figure/Handle';
 import { PointLabel } from '../figure/Label';
 import { OrientationArrow } from '../figure/OrientationArrow';
 import { HighlightSegments } from '../figure/Highlight';
+import { HitSegments, Hot } from '../figure/Hot';
 import { useTimeline } from '../figure/useTimeline';
 import { useReducedMotion } from '../theme';
 import { Segmented } from '../ui/Segmented';
@@ -137,6 +138,10 @@ export function Reflection() {
                 <>
                   <HighlightSegments pairs={pts.map((p, i) => [p, finalImg[i]] as [Vec, Vec])} on={active === 'bisector'} />
                   <Construction line={line} pts={pts} img={finalImg} />
+                  <Hot id="bisector" setActive={setActive}>
+                    <HitSegments pairs={pts.map((p, i) => [p, finalImg[i]] as [Vec, Vec])} />
+                  </Hot>
+                  <Hot id="mirror" setActive={setActive}>
                   <MirrorLine
                     line={line}
                     highlight={active === 'mirror'}
@@ -152,6 +157,7 @@ export function Reflection() {
                     }}
                     onNudge={(dx, dy) => setEnds([{ x: ends[0].x + dx, y: ends[0].y + dy }, { x: ends[1].x + dx, y: ends[1].y + dy }])}
                   />
+                  </Hot>
                 </>
               )}
               <Polygon pts={pts} variant="pre" dots />

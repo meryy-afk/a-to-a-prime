@@ -18,6 +18,7 @@ import { MappingLines } from '../figure/MappingLines';
 import { Crosshair } from '../figure/Crosshair';
 import { PointLabel } from '../figure/Label';
 import { HighlightPoly, HighlightSegments } from '../figure/Highlight';
+import { HitSegments, Hot } from '../figure/Hot';
 import { Handle } from '../figure/Handle';
 import { useTimeline } from '../figure/useTimeline';
 import { useReducedMotion } from '../theme';
@@ -65,8 +66,15 @@ export function WhatIs() {
                 <MappingLines from={pts} to={img} />
                 <Crosshair at={C} />
                 <PointLabel at={C} text="C" dx={-10} dy={12} anchor="end" />
-                <Polygon pts={pts} variant="pre" />
-                <Polygon pts={img} variant="img" dots />
+                <Hot id="map" setActive={setActive}>
+                  <HitSegments pairs={pts.map((p, i) => [p, img[i]] as [Vec, Vec])} />
+                </Hot>
+                <Hot id="pre" setActive={setActive}>
+                  <Polygon pts={pts} variant="pre" />
+                </Hot>
+                <Hot id="img" setActive={setActive}>
+                  <Polygon pts={img} variant="img" dots />
+                </Hot>
                 <PairLabels pre={pts} img={img} />
                 {pts.map((p, i) => (
                   <Handle

@@ -25,6 +25,7 @@ import { Protractor } from '../figure/Protractor';
 import { PointLabel } from '../figure/Label';
 import { CenterTag } from '../figure/CenterTag';
 import { HighlightPoint, HighlightSegments } from '../figure/Highlight';
+import { HitSegments, Hot } from '../figure/Hot';
 import { useTimeline } from '../figure/useTimeline';
 import { useClock, usePrinting } from '../figure/useClock';
 import { useReducedMotion } from '../theme';
@@ -116,6 +117,9 @@ export function Rotation() {
                 <Protractor center={center} />
                 <HighlightPoint at={center} on={active === 'center'} r={18} />
                 <Radii center={center} pre={ABCD} img={img} highlight={active === 'radii'} />
+                <Hot id="radii" setActive={setActive}>
+                  <HitSegments pairs={ABCD.flatMap((p, i) => [[center, p] as [Vec, Vec], [center, img[i]] as [Vec, Vec]])} />
+                </Hot>
                 {ABCD.map((p, i) => {
                   const d = sub(p, center);
                   const rr = Math.hypot(d.x, d.y);
@@ -137,7 +141,7 @@ export function Rotation() {
                     onMove={(p) => dragImage(i, p)}
                   />
                 ))}
-                <Handle at={center} color="ink" name="Center of rotation" onStart={tl.markInstant} onMove={moveCenter}>
+                <Handle at={center} color="ink" name="Center of rotation" onStart={tl.markInstant} onMove={moveCenter} onHover={(on) => setActive(on ? 'center' : null)}>
                   <Crosshair at={center} highlight={active === 'center'} />
                 </Handle>
                 {!isO(center) && <CenterTag at={center} />}

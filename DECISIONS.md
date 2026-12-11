@@ -75,3 +75,5 @@ Choices made where the brief was open or ambiguous, with the reason.
 
 46. **"What is a transformation?" uses a wide figure and two text columns**, so that no two chapters share a layout (it used to look like the reflection chapter).
 47. **200 % zoom is checked as a 683 × 384 window** (a 1366 × 768 laptop at 200 %): the narrow layout takes over and nothing is cut off.
+48. **Linked highlighting from the figure uses wide invisible strokes** along thin lines (mapping lines, radii, segments), so they are easy to point at; the visible lines stay thin.
+49. **On paper, figures scale to the sheet** (at most 9.5 cm high) instead of keeping their screen size; `npm run print-pdf` makes the A4 proof.

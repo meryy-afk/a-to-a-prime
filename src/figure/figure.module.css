@@ -372,3 +372,18 @@
   stroke-linejoin: round;
   pointer-events: none;
 }
+
+/* On paper the page is narrower than the screen it was laid out for: the figure
+   scales down to the width of the sheet instead of being cut off. */
+@media print {
+  .planeWrap {
+    height: auto;
+  }
+
+  .plane {
+    position: static;
+    width: 100% !important;
+    height: auto !important;
+    max-height: 9.5cm;
+  }
+}

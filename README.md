@@ -17,6 +17,7 @@ npm run audit      # style rules and colour contrast (light and dark)
 npm run build      # production build in dist/
 npm run shots      # screenshots at 4 sizes, light and dark, into qa/ (needs Microsoft Edge)
 npm run og         # remake the share image public/og.png and the PNG icons (needs Microsoft Edge)
+npm run print-pdf  # print the Learn page to qa/learn-print.pdf on A4, to check the print stylesheet
 ```
 
 ## Pages
