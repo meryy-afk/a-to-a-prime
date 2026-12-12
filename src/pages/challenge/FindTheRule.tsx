@@ -52,7 +52,7 @@ export function FindTheRule({ header }: { header: ReactNode }) {
   const machine = MACHINES[index];
   const T = useMemo(() => specToAffine(machine.spec), [machine]);
   const options = useMemo(() => optionsOf(machine), [machine]);
-  const [P, setP] = useState<Vec>({ x: 3, y: 1 });
+  const [P, setP] = useState<Vec>({ x: 3, y: 2 }); // off the axes, so its label stays clear of the numbers
   const [tried, setTried] = useState<Vec[]>([]);
   const [choice, setChoice] = useState<number | null>(null);
   const [status, setStatus] = useState<Status>('ask');
