@@ -1,7 +1,9 @@
-import { lazy, Suspense, useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useRoute } from './router';
 import { useTheme } from './theme';
 import { Button } from './ui/Button';
+import { Backdrop } from './figure/field/Backdrop';
+import { setAmbientMode, useBackgroundMotion } from './figure/field/store';
 import Lab from './pages/Lab';
 import s from './App.module.css';
 
@@ -40,8 +42,11 @@ export default function App() {
   const route = useRoute();
   const [theme, toggleTheme] = useTheme();
   const [menu, setMenu] = useState(false);
+  const [moving, toggleMoving] = useBackgroundMotion();
 
   useEffect(() => setMenu(false), [route.path]);
+  // Pages other than Learn: the background repeats all four moves in turn (Learn sets its own).
+  useEffect(() => setAmbientMode('cycle'), [route.path]);
   // On paper, print the full address after each link (see styles/print.css).
   useEffect(() => {
     const mark = () => document.querySelectorAll<HTMLAnchorElement>('main a[href]').forEach((a) => (a.dataset.printHref = a.href));
@@ -72,6 +77,23 @@ export default function App() {
     document.title = route.path === '/' || !title ? 'A → A′ · Transformations on the coordinate plane' : `${title} · A → A′`;
   }, [route.path]);
 
+  // the red underline of the current page is translated from link to link, not redrawn
+  const linksRef = useRef<HTMLUListElement>(null);
+  const [mark, setMark] = useState<{ x: number; w: number } | null>(null);
+  useLayoutEffect(() => {
+    const ul = linksRef.current;
+    if (!ul) return;
+    const measure = () => {
+      const a = ul.querySelector<HTMLElement>('a[aria-current="page"]');
+      setMark(a ? { x: a.offsetLeft, w: a.offsetWidth } : null);
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(ul);
+    document.fonts?.ready.then(measure);
+    return () => ro.disconnect();
+  }, [route.path]);
+
   const links = NAV.map((n) => (
     <li key={n.path}>
       <a href={`#${n.path}`} className={s.link} aria-current={route.path === n.path ? 'page' : undefined}>
@@ -95,7 +117,7 @@ export default function App() {
       page = <RealLife />;
       break;
     case '/challenge':
-      page = <Challenge />;
+      page = <Challenge key={route.id} query={route.query} />;
       break;
     case '/glossary':
       page = <Glossary />;
@@ -117,7 +139,27 @@ export default function App() {
       <header className={s.topbar} data-noprint="">
         <Wordmark />
         <nav className={s.nav} aria-label="Main">
-          <ul className={s.links}>{links}</ul>
+          <ul className={s.links} ref={linksRef}>
+            {links}
+            <li
+              aria-hidden="true"
+              className={s.navMark}
+              style={mark ? { transform: `translateX(${mark.x}px)`, width: mark.w } : { opacity: 0 }}
+            />
+          </ul>
+          {route.path !== '/lab' && (
+            <Button
+              icon="dots"
+              label="Move the points behind the page"
+              iconOnly
+              quiet
+              tipBelow
+              tipEnd
+              aria-pressed={moving}
+              className={s.motionButton}
+              onClick={toggleMoving}
+            />
+          )}
           <Button
             icon="theme"
             label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
@@ -153,6 +195,7 @@ export default function App() {
           </nav>
         </div>
       )}
+      {route.path !== '/lab' && <Backdrop />}
       <main id="main" tabIndex={-1} className={s.main}>
         <Suspense fallback={null}>{page}</Suspense>
       </main>

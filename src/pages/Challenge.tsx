@@ -1,23 +1,27 @@
 /**
- * Challenge (#/challenge): a random preimage and image appear; the reader picks
- * the transformation and its numbers. Feedback is instant, with the correct
- * rule and an animation that replays the answer. A score and a streak; no confetti.
+ * Challenge (#/challenge): three kinds of practice.
+ *
+ * Name the move: a random preimage and image appear; the reader picks the
+ * transformation and its numbers. Feedback is instant, with the correct rule
+ * and an animation that replays the answer. A score and a streak; no confetti.
+ * Find the rule (challenge/FindTheRule.tsx): move a point through a hidden
+ * machine and find its coordinate rule.
+ * Spot the mistake (challenge/SpotTheMistake.tsx): find the wrong line in a
+ * worked solution.
+ * #/challenge?mode=rule and ?mode=mistake open the other two directly.
  */
-import { useCallback, useState } from 'react';
+import { useCallback, useState, type ReactNode } from 'react';
 import { applyAll } from '../math/affine';
 import { classify } from '../math/classify';
 import { durationFor, easeInOutCubic, frameAt } from '../math/interpolate';
 import { fmtPoint, primeLabel, vertexName } from '../math/format';
-import { lineFromSpec, specToAffine, type TransformSpec } from '../math/transforms';
+import { specToAffine, type TransformSpec } from '../math/transforms';
 import { ruleFor } from '../content/rules';
 import { Plane } from '../figure/Plane';
 import { Grid } from '../figure/Grid';
 import { Axes } from '../figure/Axes';
 import { Polygon } from '../figure/Polygon';
 import { PairLabels } from '../figure/PairLabels';
-import { MirrorLine } from '../figure/MirrorLine';
-import { Crosshair } from '../figure/Crosshair';
-import { Arrow } from '../figure/Arrow';
 import { useClock } from '../figure/useClock';
 import { useReducedMotion } from '../theme';
 import { Button } from '../ui/Button';
@@ -26,6 +30,10 @@ import { Segmented } from '../ui/Segmented';
 import { Tex } from '../ui/Tex';
 import { StepEditor, fresh } from './compose/StepEditor';
 import { generate, isRight, type Level, type Puzzle } from './challenge/puzzles';
+import { AnswerElements } from './challenge/AnswerElements';
+import { FindTheRule } from './challenge/FindTheRule';
+import { SpotTheMistake } from './challenge/SpotTheMistake';
+import { replaceQuery } from '../router';
 import s from './challenge/challenge.module.css';
 
 const LEVELS: { value: `${Level}`; label: string; hint: string }[] = [
@@ -36,7 +44,39 @@ const LEVELS: { value: `${Level}`; label: string; hint: string }[] = [
 
 type Status = 'ask' | 'right' | 'wrong';
 
-export default function Challenge() {
+type Mode = 'name' | 'rule' | 'mistake';
+const MODES: { value: Mode; label: string }[] = [
+  { value: 'name', label: 'Name the move' },
+  { value: 'rule', label: 'Find the rule' },
+  { value: 'mistake', label: 'Spot the mistake' },
+];
+
+export default function Challenge({ query }: { query?: URLSearchParams }) {
+  const [mode, setMode] = useState<Mode>(() => {
+    const m = query?.get('mode');
+    return m === 'rule' || m === 'mistake' ? m : 'name';
+  });
+  const header = (
+    <>
+      <h1 className={s.title}>Challenge</h1>
+      <Segmented
+        label="Kind of challenge"
+        value={mode}
+        row
+        options={MODES}
+        onChange={(m) => {
+          setMode(m);
+          replaceQuery('/challenge', new URLSearchParams(m === 'name' ? {} : { mode: m }));
+        }}
+      />
+    </>
+  );
+  if (mode === 'rule') return <FindTheRule header={header} />;
+  if (mode === 'mistake') return <SpotTheMistake header={header} />;
+  return <NameTheMove header={header} />;
+}
+
+function NameTheMove({ header }: { header: ReactNode }) {
   const reducedMotion = useReducedMotion();
   const [level, setLevel] = useState<Level>(1);
   const [puzzle, setPuzzle] = useState<Puzzle>(() => generate(1));
@@ -110,7 +150,7 @@ export default function Challenge() {
       </div>
 
       <div className={s.side}>
-        <h1 className={s.title}>Challenge</h1>
+        {header}
         <Segmented
           label="Level"
           value={`${level}` as `${Level}`}
@@ -197,19 +237,4 @@ export default function Challenge() {
       </div>
     </div>
   );
-}
-
-/** The elements of the correct answer: its center, its line or its vector. */
-function AnswerElements({ spec }: { spec: TransformSpec }) {
-  switch (spec.op) {
-    case 'rotate':
-    case 'dilate':
-      return <Crosshair at={spec.center} />;
-    case 'reflect': {
-      const l = lineFromSpec(spec.line);
-      return l ? <MirrorLine line={l} /> : null;
-    }
-    case 'translate':
-      return <Arrow from={{ x: 0, y: 0 }} to={{ x: spec.a, y: spec.b }} variant="pencil" />;
-  }
 }

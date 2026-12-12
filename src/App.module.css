@@ -60,6 +60,7 @@
 }
 
 .links {
+  position: relative;
   display: flex;
   align-items: center;
   gap: var(--s-1);
@@ -82,11 +83,31 @@
 
 .link:hover {
   color: var(--ink);
+  border-bottom-color: var(--grid-major);
 }
 
 .link[aria-current='page'] {
   color: var(--ink);
-  border-bottom-color: var(--img);
+  border-bottom-color: transparent;
+}
+
+/* the underline of the current page: one mark, translated to the new link (a translation, as in 2.1) */
+.navMark {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--img);
+  pointer-events: none;
+  transition:
+    transform 420ms cubic-bezier(0.65, 0, 0.35, 1),
+    width 420ms cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navMark {
+    transition: none;
+  }
 }
 
 .menuButton {
@@ -143,6 +164,11 @@
 
 .main {
   min-height: calc(100svh - var(--topbar-h));
+}
+
+/* the pause button of the moving background: faint when the points stand still */
+.motionButton[aria-pressed='false'] svg {
+  opacity: 0.45;
 }
 
 :global(:root[data-present='true']) .main {

@@ -4,7 +4,7 @@
  * the start of 2.1 and 2.2.
  * Links such as #/?to=rotation scroll to a chapter (see App.tsx).
  */
-import { useLayoutEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Hero } from '../sections/Hero';
 import { WhatIs } from '../sections/WhatIs';
 import { Translation } from '../sections/Translation';
@@ -15,6 +15,8 @@ import { Dilation } from '../sections/Dilation';
 import { Invariants } from '../sections/Invariants';
 import { Matrices } from '../sections/Matrices';
 import { Outro } from '../sections/Outro';
+import { setAmbientMode } from '../figure/field/store';
+import type { AmbientMode } from '../figure/field/fieldMath';
 import s from './learn.module.css';
 
 const TICKS = [
@@ -22,7 +24,44 @@ const TICKS = [
   { id: 'dilation', label: '2.2' },
 ];
 
+/** The move the points behind the page repeat while each chapter is read. */
+const CHAPTER_MOVES: [string, AmbientMode][] = [
+  ['what-is', 'cycle'],
+  ['translation', 'translate'],
+  ['rotation', 'rotate'],
+  ['reflection', 'reflect'],
+  ['compositions', 'compose'],
+  ['dilation', 'dilate'],
+  ['invariants', 'cycle'],
+];
+
+function useChapterBackground() {
+  useEffect(() => {
+    let raf = 0;
+    const measure = () => {
+      let move: AmbientMode = 'cycle';
+      for (const [id, m] of CHAPTER_MOVES) {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top < window.innerHeight * 0.5) move = m;
+      }
+      setAmbientMode(move);
+    };
+    const onScroll = () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(measure);
+    };
+    raf = requestAnimationFrame(measure);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      cancelAnimationFrame(raf);
+      setAmbientMode('cycle');
+    };
+  }, []);
+}
+
 export default function Learn() {
+  useChapterBackground();
   return (
     <div className={s.learn}>
       <ProgressRail />

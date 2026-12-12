@@ -4,6 +4,8 @@
   position: relative;
   width: 100%;
   height: 100%;
+  /* paper under every figure, so the moving dots of the background never mix with its points */
+  background: var(--paper);
   min-height: 0;
   overflow: hidden;
   touch-action: none;

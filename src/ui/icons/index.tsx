@@ -35,7 +35,8 @@ export type IconName =
   | 'plus'
   | 'minus'
   | 'chain'
-  | 'menu';
+  | 'menu'
+  | 'dots';
 
 const PRE = 'var(--pre)';
 const IMG = 'var(--img)';
@@ -117,6 +118,18 @@ const paths: Record<IconName, ReactNode> = {
       <path d="M3 17h5l-4-5z" opacity="0.4" />
       <path d="M8 15h5l-4-5z" opacity="0.7" />
       <path d="M14 13h6l-5-6z" />
+    </>
+  ),
+  // Points of the plane, two of them turned about a center: the moving background.
+  dots: (
+    <>
+      <circle cx="5" cy="6" r="1.3" fill="currentColor" stroke="none" />
+      <circle cx="19" cy="5" r="1.3" fill="currentColor" stroke="none" />
+      <circle cx="4" cy="18" r="1.3" fill="currentColor" stroke="none" />
+      <circle cx="12" cy="12" r="1" fill="currentColor" stroke="none" />
+      <circle cx="18" cy="12" r="1.6" fill={PRE} stroke="none" />
+      <circle cx="12" cy="18" r="1.6" fill={IMG} stroke="none" />
+      <path d="M17.6 15.2a6 6 0 0 1-2.4 2.4" />
     </>
   ),
   theme: (

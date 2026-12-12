@@ -93,6 +93,11 @@ To check other points: in the Lab choose **Custom** under Shape, click your poin
 The About page has a list "Exact demos, one click each". Each link opens the Lab with the numbers set, so you can
 write, for example, "the rotation by 90° about O (see the demo link)" and the teacher can check it at once.
 
+Two pages help you practise before you write. In Challenge, "Find the rule" (`#/challenge?mode=rule`) lets you
+find a rule from points, the way the textbook finds it; try to say in words why your rule is right. "Spot the
+mistake" (`#/challenge?mode=mistake`) shows the mistakes students make most often; check that your own hand
+calculations do not make them.
+
 ---
 
 ## 5. Before you submit (target: Thursday 17 December)

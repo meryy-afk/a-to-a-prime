@@ -26,6 +26,7 @@ import { useClock, usePrinting } from '../figure/useClock';
 import { useReducedMotion } from '../theme';
 import { Tex } from '../ui/Tex';
 import { Button } from '../ui/Button';
+import { HeroField, type HeroFieldState } from '../figure/field/HeroField';
 import h from './hero.module.css';
 
 interface Step {
@@ -51,6 +52,10 @@ const START: Vec[] = [
 const HOLD_BEFORE = 700; // the red copy sits on the blue triangle
 const HOLD_AFTER = 1800; // the image stays, so the caption can be read
 const stepLength = (s: Step) => HOLD_BEFORE + durationFor(s.spec) * 1.4 + HOLD_AFTER;
+const FIELD_FADE = 450; // the dots of the page fade out just before the next step starts
+
+const VIEW = { cx: 1, cy: 1.5, zoom: 1 };
+const BASE_UNITS = 23;
 
 export function Hero() {
   const reducedMotion = useReducedMotion();
@@ -61,6 +66,11 @@ export function Hero() {
   const [loopT, setLoopT] = useState(0);
   const stopRequested = useRef(false);
   const clock = useClock({ duration: durationFor(STEPS[step].spec), startAt: 1 });
+  const bandRef = useRef<HTMLDivElement>(null);
+  const frameRef = useRef<HTMLDivElement>(null);
+  const textRef = useRef<HTMLDivElement>(null);
+  /** What the dots around the figure do right now (read by HeroField on every frame). */
+  const field = useRef<HeroFieldState>({ spec: STEPS[step].spec, e: 1, alpha: 1, name: STEPS[step].name });
 
   /* ---------- the idle loop ---------- */
   useEffect(() => {
@@ -75,6 +85,12 @@ export function Hero() {
       const local = now - begin;
       const t = Math.min(1, Math.max(0, (local - HOLD_BEFORE) / anim));
       setLoopT(t);
+      field.current = {
+        spec: s.spec,
+        e: easeInOutCubic(t),
+        alpha: Math.min(1, Math.max(0, (stepLength(s) - local) / FIELD_FADE)),
+        name: s.name,
+      };
       if (stopRequested.current && t >= 1) {
         // The reader has taken over: stay on this image.
         setLooping(false);
@@ -124,10 +140,13 @@ export function Hero() {
   const t = printing ? 1 : looping ? loopT : clock.t;
   const frame = frameAt(s.spec, easeInOutCubic(t));
   const img = applyAll(frame.T, pts);
+  if (!looping) field.current = { spec: s.spec, e: easeInOutCubic(t), alpha: 1, name: s.name };
 
   return (
+    <div ref={bandRef} className={h.band}>
+      <HeroField state={field} band={bandRef} frame={frameRef} text={textRef} view={VIEW} baseUnits={BASE_UNITS} />
     <section className={h.hero} aria-labelledby="hero-title">
-      <div className={h.text}>
+      <div ref={textRef} className={h.text}>
         <p className={h.mark} aria-hidden="true">
           <span className={h.pre}>A</span> <span className={h.to}>→</span>{' '}
           <span className={h.img}>
@@ -138,13 +157,17 @@ export function Hero() {
         <p className={h.lede}>
           Every shape on this page can be moved, turned, flipped or resized. Drag the blue triangle to start.
         </p>
+        <p className={h.fieldNote}>
+          The dots behind the page are points of the same plane, and they move with the triangle: a transformation
+          moves every point of the plane. Point at a dot to see where it goes.
+        </p>
         <p className={h.start}>
           <a href="#/?to=translation">Start with translation ↓</a>
         </p>
       </div>
 
       <figure className={h.figure}>
-        <div className={h.frame} onPointerDownCapture={takeOver}>
+        <div ref={frameRef} className={h.frame} onPointerDownCapture={takeOver}>
           <HeroPlane pts={pts} setPts={setPts} img={img} spec={s.spec} backFace={frame.backFace} />
         </div>
         <figcaption className={h.caption} aria-live="off">
@@ -163,6 +186,7 @@ export function Hero() {
         )}
       </figure>
     </section>
+    </div>
   );
 }
 
@@ -177,8 +201,8 @@ interface PlaneProps {
 function HeroPlane({ pts, setPts, img, spec, backFace }: PlaneProps) {
   return (
     <Plane
-      view={{ cx: 1, cy: 1.5, zoom: 1 }}
-      baseUnits={23}
+      view={VIEW}
+      baseUnits={BASE_UNITS}
       label="A blue triangle ABC and its red image A′B′C′ on the coordinate plane. The image is drawn by a translation, a rotation, a reflection and a dilation in turn."
     >
       <Grid />

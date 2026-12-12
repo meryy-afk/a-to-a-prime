@@ -1,0 +1,256 @@
+/* The whole chapter on one map (ChapterMap.tsx): two families of cards. */
+
+.map {
+  margin: var(--s-8) 0 0;
+  padding-top: var(--s-5);
+  border-top: var(--hairline);
+}
+
+.title {
+  margin: 0 0 var(--s-2) !important;
+}
+
+.intro {
+  margin: 0 0 var(--s-6);
+  max-width: 62ch;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  color: var(--ink-2);
+}
+
+.family {
+  display: grid;
+  grid-template-columns: minmax(0, 13rem) minmax(0, 1fr);
+  gap: var(--s-5);
+  margin-bottom: var(--s-6);
+}
+
+.familyHead {
+  padding-left: var(--s-4);
+  border-left: 2px solid var(--ink);
+  font-family: var(--font-sans);
+}
+
+.familyName {
+  margin: 0 0 var(--s-1);
+  font-weight: 600;
+  font-size: 16px;
+}
+
+.familyWhy {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--ink-2);
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: var(--s-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  padding: var(--s-3);
+  border: var(--hairline);
+  border-radius: var(--r-panel);
+  background: var(--paper);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  transition:
+    border-color var(--dur-ui) var(--ease-ui),
+    transform var(--dur-ui) var(--ease-ui);
+}
+
+.card[data-playing='true'] {
+  border-color: var(--ink-2);
+  transform: translateY(-2px);
+}
+
+.plane {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  border-radius: 6px;
+  background: var(--paper-2);
+}
+
+.grid {
+  stroke: var(--grid-minor);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.pre,
+.img,
+.moving {
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.pre {
+  fill: var(--pre-fill);
+  stroke: var(--pre);
+}
+
+/* the finished image, faint while the moving copy travels to it */
+.img {
+  fill: none;
+  stroke: var(--img);
+  stroke-dasharray: 3 3;
+  opacity: 0;
+  transition: opacity var(--dur-ui) var(--ease-ui);
+}
+
+.card[data-playing='true'] .img {
+  opacity: 0.55;
+}
+
+.moving {
+  fill: var(--img-fill);
+  stroke: var(--img);
+}
+
+.mirror,
+.ray {
+  stroke: var(--pencil);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.mirror {
+  stroke-dasharray: 5 4;
+}
+
+.ray {
+  opacity: 0.6;
+}
+
+.center line {
+  stroke: var(--ink-2);
+  stroke-width: 1.25;
+  vector-effect: non-scaling-stroke;
+}
+
+.center circle {
+  fill: var(--ink-2);
+}
+
+.vector line {
+  stroke: var(--pencil);
+  stroke-width: 1.25;
+  vector-effect: non-scaling-stroke;
+}
+
+.vector polygon {
+  fill: var(--pencil);
+}
+
+.name {
+  font-weight: 600;
+  font-size: 16px;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.name:hover {
+  text-decoration: underline;
+}
+
+/* the whole card is the link's target area */
+.name::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.card {
+  position: relative;
+}
+
+.needs,
+.rule {
+  margin: 0;
+  line-height: 1.4;
+}
+
+.key {
+  color: var(--ink-2);
+}
+
+.rule {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ruleNote {
+  font-size: 12px;
+  color: var(--ink-2);
+}
+
+.keeps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-1) var(--s-3);
+  margin: auto 0 0;
+  padding-top: var(--s-2);
+  border-top: 1px solid var(--grid-minor);
+  font-size: 12px;
+}
+
+.keeps div {
+  display: flex;
+  gap: var(--s-1);
+}
+
+.keeps dt {
+  color: var(--ink-2);
+}
+
+.keeps dd {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  margin: 0;
+  font-weight: 600;
+}
+
+.keeps div[data-changed] dd {
+  color: var(--img);
+}
+
+@media (max-width: 899px) {
+  .family {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s-3);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    transition: none;
+  }
+
+  .card[data-playing='true'] {
+    transform: none;
+  }
+}
+
+@media print {
+  .card {
+    break-inside: avoid;
+  }
+
+  .name::after {
+    content: none;
+  }
+}

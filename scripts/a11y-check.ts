@@ -13,7 +13,7 @@
 import { chromium, type Browser, type Page } from 'playwright';
 import { preview } from 'vite';
 
-const ROUTES = ['#/', '#/lab', '#/compose', '#/real-life', '#/challenge', '#/glossary', '#/about'];
+const ROUTES = ['#/', '#/lab', '#/compose', '#/real-life', '#/challenge', '#/challenge?mode=rule', '#/challenge?mode=mistake', '#/glossary', '#/about'];
 const SIZES: [string, number, number][] = [
   ['laptop', 1366, 768],
   ['phone', 375, 812],

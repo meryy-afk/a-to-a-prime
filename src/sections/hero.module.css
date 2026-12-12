@@ -1,5 +1,14 @@
+/* The band: full width, paper, with the rest of the hero's plane drawn behind (HeroField.tsx). */
+.band {
+  position: relative;
+  background: var(--paper);
+  overflow: hidden;
+  padding-bottom: var(--s-8);
+}
+
 /* Hero: asymmetric, figure first. Text in columns 1 to 5, the live plane in columns 6 to 12. */
 .hero {
+  position: relative;
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
   gap: var(--s-6);
@@ -55,10 +64,19 @@
 }
 
 .lede {
-  margin: var(--s-5) 0 var(--s-6);
+  margin: var(--s-5) 0 var(--s-4);
   font-size: 1.15em;
   color: var(--ink-2);
   max-width: 34ch;
+}
+
+.fieldNote {
+  margin: 0 0 var(--s-6);
+  max-width: 40ch;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ink-2);
 }
 
 .start {

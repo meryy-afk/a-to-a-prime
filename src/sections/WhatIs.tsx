@@ -3,7 +3,7 @@
  * Signature figure: mapping lines. Faint pencil lines join every vertex to its
  * image. A switch changes the transformation from an isometry (a rotation)
  * to a dilation, and the image moves there along an honest path.
- * Layout: a wide, low figure first, then the text in two columns, then a tree diagram.
+ * Layout: a wide, low figure first, then the text in two columns, then the map of the whole chapter.
  */
 import { useMemo, useState } from 'react';
 import { applyAll } from '../math/affine';
@@ -26,6 +26,7 @@ import { Segmented } from '../ui/Segmented';
 import { Term } from '../ui/Inline';
 import { Tex } from '../ui/Tex';
 import { Sidenote, TermLine } from './Notes';
+import { ChapterMap } from './ChapterMap';
 import c from './chapter.module.css';
 import w from './whatis.module.css';
 
@@ -144,48 +145,8 @@ export function WhatIs() {
 
         </div>
 
-        <Tree />
+        <ChapterMap />
       </div>
     </section>
-  );
-}
-
-/** The two families of transformations in chapter 2, as a tree. */
-function Tree() {
-  return (
-    <figure className={w.treeFigure}>
-      <figcaption className={w.treeCaption}>The transformations of chapter 2</figcaption>
-      <ul className={w.tree}>
-        <li>
-          <span className={w.node}>
-            Isometries <span className={w.why}>keep lengths, so the image is congruent (2.1)</span>
-          </span>
-          <ul>
-            <li>
-              <a href="#/?to=translation">translation</a>
-            </li>
-            <li>
-              <a href="#/?to=rotation">rotation</a>
-            </li>
-            <li>
-              <a href="#/?to=reflection">reflection</a>
-            </li>
-            <li>
-              <a href="#/?to=compositions">glide reflection</a>
-            </li>
-          </ul>
-        </li>
-        <li>
-          <span className={w.node}>
-            Similarity transformations <span className={w.why}>keep the shape, so the image is similar (2.2)</span>
-          </span>
-          <ul>
-            <li>
-              <a href="#/?to=dilation">dilation (homothetic transformation)</a>
-            </li>
-          </ul>
-        </li>
-      </ul>
-    </figure>
   );
 }

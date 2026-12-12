@@ -27,7 +27,7 @@ npm run a11y       # names of controls, headings, ids, no sideways scrolling (af
 - `#/lab` the Lab: choose a transformation and its numbers, watch every move
 - `#/compose` the Composition studio
 - `#/real-life` six situations from the textbook and beyond
-- `#/challenge` puzzles at three levels
+- `#/challenge` three kinds of practice: name the move (three levels), find the rule of a hidden machine (`?mode=rule`), spot the mistake in a worked solution (`?mode=mistake`)
 - `#/glossary` terms in English, Russian and Kazakh
 - `#/about` how the site meets the task, exact demo links for the teacher, and the template for "How I built it"
 

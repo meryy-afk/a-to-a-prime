@@ -1,0 +1,25 @@
+/* The points of the plane behind the page (Backdrop.tsx) and around the hero (HeroField.tsx). */
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.heroField {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+@media print {
+  .backdrop,
+  .heroField {
+    display: none;
+  }
+}

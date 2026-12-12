@@ -27,6 +27,8 @@ const ROUTES: [string, string, boolean][] = [
   ['compose', '#/compose', true],
   ['real-life', '#/real-life', true],
   ['challenge', '#/challenge', false],
+  ['challenge-rule', '#/challenge?mode=rule', false],
+  ['challenge-mistake', '#/challenge?mode=mistake', false],
   ['glossary', '#/glossary', true],
   ['about', '#/about', true],
 ];
